@@ -320,6 +320,11 @@ document.querySelector("#trip-form").addEventListener("submit", (event) => {
 
 const menuToggle = document.querySelector("#menu-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
+function closeMobileMenu() {
+  mobileMenu.hidden = true;
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation");
+}
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -328,9 +333,10 @@ menuToggle.addEventListener("click", () => {
 });
 mobileMenu.addEventListener("click", (event) => {
   if (!event.target.closest("a")) return;
-  mobileMenu.hidden = true;
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation");
+  closeMobileMenu();
+});
+document.addEventListener("click", (event) => {
+  if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) closeMobileMenu();
 });
 
 document.querySelectorAll(".nav-link, .mobile-menu a").forEach((link) => {
@@ -366,6 +372,7 @@ document.addEventListener("keydown", (event) => {
   const target = event.target;
   const isTyping = target instanceof HTMLElement
     && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+  if (event.key === "Escape" && !mobileMenu.hidden) closeMobileMenu();
   if (event.key === "/" && !isTyping && !event.altKey && !event.ctrlKey && !event.metaKey) {
     event.preventDefault();
     searchInput.focus();
