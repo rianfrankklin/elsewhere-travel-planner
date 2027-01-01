@@ -429,4 +429,32 @@
     applyTheme(next);
     notify(next === "dark" ? "Evening reading mode on." : "Paper light mode on.");
   });
+
+  /* ---------------- 6. Export Trip JSON Snapshot ---------------- */
+  document.querySelector("#export-trip-button")?.addEventListener("click", () => {
+    const snapshot = {
+      exportedAt: new Date().toISOString(),
+      app: "Elsewhere",
+      trip: safeRead("elsewhere:trip:v1", {}),
+      savedDestinations: safeRead("elsewhere:saved:v1", []),
+      itinerary: safeRead(ITIN_KEY, itinerary),
+      packing: safeRead(PACK_KEY, packing),
+      budget: safeRead(BUDGET_KEY, budget),
+      notes: safeRead(NOTES_KEY, notes),
+    };
+    const tripTitle = String(snapshot.trip?.title || "elsewhere-trip")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "elsewhere-trip";
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${tripTitle}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify("Trip snapshot exported as JSON.");
+  });
 })();
