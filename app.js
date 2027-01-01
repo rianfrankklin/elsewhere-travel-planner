@@ -99,7 +99,7 @@ const writeStorage = (key, value) => {
 };
 const storedSaved = readStorage(storageKeys.saved, []);
 const storedTrip = readStorage(storageKeys.trip, {});
-const defaultTrip = { title: "A long weekend away", start: "Somewhere close", end: "Somewhere new" };
+const defaultTrip = { title: "A long weekend away", start: "Somewhere close", end: "Somewhere new", departure: "", returnDate: "" };
 const cleanTripValue = (value, fallback, maxLength) => typeof value === "string"
   ? value.trim().slice(0, maxLength) || fallback
   : fallback;
@@ -112,6 +112,8 @@ const state = {
     title: cleanTripValue(storedTrip?.title, defaultTrip.title, 48),
     start: cleanTripValue(storedTrip?.start, defaultTrip.start, 40),
     end: cleanTripValue(storedTrip?.end, defaultTrip.end, 40),
+    departure: /^\d{4}-\d{2}-\d{2}$/.test(storedTrip?.departure || "") ? storedTrip.departure : "",
+    returnDate: /^\d{4}-\d{2}-\d{2}$/.test(storedTrip?.returnDate || "") ? storedTrip.returnDate : "",
   },
 };
 
@@ -227,12 +229,21 @@ function renderTrip() {
   document.querySelector("#trip-name").textContent = state.trip.title;
   document.querySelector("#route-start").textContent = state.trip.start;
   document.querySelector("#route-end").textContent = state.trip.end;
+  const dates = [state.trip.departure, state.trip.returnDate].filter(Boolean).map((value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
+  });
+  document.querySelector("#trip-dates").textContent = dates.length === 2
+    ? `${dates[0]} — ${dates[1]}`
+    : dates.length === 1 ? dates[0] : "Keep it open. Keep it yours.";
 }
 
 function openTripEditor() {
   document.querySelector("#trip-title-input").value = state.trip.title;
   document.querySelector("#trip-start-input").value = state.trip.start;
   document.querySelector("#trip-end-input").value = state.trip.end;
+  document.querySelector("#trip-departure-input").value = state.trip.departure;
+  document.querySelector("#trip-return-input").value = state.trip.returnDate;
   planDialog.showModal();
 }
 
@@ -260,10 +271,18 @@ planDialog.addEventListener("click", (event) => {
 document.querySelector("#trip-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
+  const departure = String(formData.get("tripDeparture") || "");
+  const returnDate = String(formData.get("tripReturn") || "");
+  if (departure && returnDate && returnDate < departure) {
+    showToast("Choose a return date after you leave.");
+    return;
+  }
   state.trip = {
     title: String(formData.get("tripTitle") || "").trim() || "A long weekend away",
     start: String(formData.get("tripStart") || "").trim() || "Somewhere close",
     end: String(formData.get("tripEnd") || "").trim() || "Somewhere new",
+    departure,
+    returnDate,
   };
   const stored = writeStorage(storageKeys.trip, state.trip);
   renderTrip();
