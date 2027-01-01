@@ -2,6 +2,8 @@
 
 **Find your kind of elsewhere.** A calm, editorial travel planner for people who like a little space between the stops.
 
+**Live demo:** [Open Elsewhere](https://rianfrankklin.github.io/elsewhere-travel-planner/)
+
 Elsewhere is a zero-dependency, responsive front-end project. Browse handpicked places, narrow the collection by mood, search by name, save favourites, and sketch out a small trip plan. Your saved places and trip stay in this browser with `localStorage`.
 
 ## What you can do
