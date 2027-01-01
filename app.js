@@ -7,10 +7,16 @@ const destinations = [
     mood: "Sea air",
     stay: "3–5 easy days",
     season: "Late May to September",
+    coordinates: "44°08′ N · 9°41′ E",
+    pace: "Slow",
+    budget: "$$",
     image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "Pastel houses tucked into the Ligurian coastline",
     note: "The water changes colour by the hour.",
     description: "A small harbour, steep lanes, and the kind of long lunch that quietly becomes the whole afternoon. Come early for the path above the sea, then let the day decide the rest.",
+    highlights: ["Sunrise walk along the Sentiero Azzurro cliff trail", "Focaccia and espresso by the small harbour square", "Evening swim off the flat rocks below Doria Castle", "Local pesto tasting in a quiet upper-lane trattoria"],
+    gettingAround: "Arrive by regional coastal train — the village itself is completely car-free and best explored on foot.",
+    localTip: "Walk the headland trail before 8:00 AM to beat day-trippers and catch soft eastern light over the roofs.",
   },
   {
     id: "kyoto",
@@ -20,10 +26,16 @@ const destinations = [
     mood: "Quiet mornings",
     stay: "4–6 unhurried days",
     season: "March to May · October",
+    coordinates: "35°00′ N · 135°46′ E",
+    pace: "Moderate",
+    budget: "$$$",
     image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "Traditional Kyoto street framed by a wooden temple gate",
     note: "Let the first train take you somewhere.",
     description: "A city best met on foot, before the shutters open. Follow the river north, linger in a garden, and leave a full morning for getting pleasantly lost in the old lanes.",
+    highlights: ["Early stroll along the Philosopher's Path canal", "Pour-over coffee inside a wooden machiya townhouse", "Moss temple gardens after light rain", "Twilight lantern walk along the Kamo River banks"],
+    gettingAround: "Pair a rechargeable IC transit card with a rented city bicycle for flat river paths.",
+    localTip: "Visit major shrines in the final hour before closing for calmer light and quieter courtyards.",
   },
   {
     id: "lofoten",
@@ -33,10 +45,16 @@ const destinations = [
     mood: "Wide open",
     stay: "5–7 days",
     season: "June to August · February",
+    coordinates: "68°12′ N · 13°33′ E",
+    pace: "Wandering",
+    budget: "$$$",
     image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "Quiet northern landscape beneath a wide open sky",
     note: "There is a lot of sky out here.",
     description: "A chain of islands where the mountains lean straight into the sea. Take the slower road between fishing villages, bring a warm layer, and keep an eye on the changing light.",
+    highlights: ["Midnight sun reflections across Reinefjord", "Red rorbu fisherman cabins in Hamnøy", "Ridge hike overlooking turquoise Haukland Beach", "Warm cinnamon buns in a quiet Henningsvær bakery"],
+    gettingAround: "Rent a compact car to follow the E10 scenic spine across bridges and coastal ferries.",
+    localTip: "Pack a windproof shell even in July — fjord weather can shift from sun to mist in twenty minutes.",
   },
   {
     id: "azenhas",
@@ -46,10 +64,16 @@ const destinations = [
     mood: "Do very little",
     stay: "2–4 soft days",
     season: "April to October",
+    coordinates: "38°50′ N · 9°27′ W",
+    pace: "Slow",
+    budget: "$$",
     image: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "White coastal village above the Atlantic",
     note: "A good book and nowhere else to be.",
     description: "A whitewashed village perched above a salty Atlantic pool. Arrive with a book, walk down to the water when the tide is kind, and stay for the last light on the cliffs.",
+    highlights: ["Morning dip inside the cliffside ocean seawater pool", "Cliff-top sunset viewpoint facing the open Atlantic", "Short coastal hop to Sintra's forested palace hills", "Unrushed grilled seafood lunch listening to the surf"],
+    gettingAround: "Easy day bus or 45-minute coastal drive from Lisbon via Sintra.",
+    localTip: "Check tide times before heading down to the seawater pool — mid-to-high tide gives the calmest swim.",
   },
   {
     id: "copenhagen",
@@ -59,10 +83,16 @@ const destinations = [
     mood: "Neighbourhood walks",
     stay: "3–5 days",
     season: "May to September",
+    coordinates: "55°40′ N · 12°34′ E",
+    pace: "Moderate",
+    budget: "$$$",
     image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "Colourful waterfront buildings along a Copenhagen canal",
     note: "A city that makes a bike feel like a key.",
     description: "A harbour city made for small discoveries: bakery windows, design shops, swimming ladders, and a bench you decide to keep. Take the bike lanes slowly and follow the water.",
+    highlights: ["Cardamom buns on a quiet Nørrebro side street", "Harbour bath jump along Islands Brygge", "Independent bookshops & Nordic craft studios", "Golden hour ferry ride across the inner canals"],
+    gettingAround: "Public harbour buses and bike rentals cover almost every neighbourhood faster than taxis.",
+    localTip: "Signal clearly with your hand before stopping in bike lanes — cyclists keep a steady rhythm.",
   },
   {
     id: "milos",
@@ -72,10 +102,54 @@ const destinations = [
     mood: "Salt and stone",
     stay: "4–6 sunlit days",
     season: "May to October",
+    coordinates: "36°44′ N · 24°25′ E",
+    pace: "Slow",
+    budget: "$$",
     image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=82",
     imageAlt: "White Cycladic houses looking out over a blue sea",
     note: "Find a different cove every morning.",
     description: "Lunar rock, fishing villages, and hidden coves reached by a little patience. Rent a small car, pack water and fruit, and leave the afternoon open for a swim.",
+    highlights: ["White volcanic rock shelves at Sarakiniko", "Painted boathouses (syrmata) in Klima at sunset", "Sail along sea caves at Kleftiko", "Late-evening village square dinner in Plaka"],
+    gettingAround: "A small rental car or scooter unlocks quiet beaches beyond the main bus loop.",
+    localTip: "Carry water shoes for rocky coves and check wind direction — pick the sheltered coast each day.",
+  },
+  {
+    id: "hampi",
+    title: "Hampi",
+    region: "Karnataka · India",
+    category: "Slow",
+    mood: "Timeless stone",
+    stay: "3–4 golden days",
+    season: "November to February",
+    coordinates: "15°20′ N · 76°27′ E",
+    pace: "Slow",
+    budget: "$",
+    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Warm stone temple architecture in South India",
+    note: "Ancient boulders glowing in amber dusk.",
+    description: "A surreal valley of granite boulders, palm groves, and quiet river ruins. Cycle between centuries-old pavilions at dawn, cross the Tungabhadra by coracle, and sit high above the ruins as the sky turns copper.",
+    highlights: ["Sunrise from Matanga Hill above misty boulders", "Stone chariot courtyard at Vittala Temple", "Lazy afternoon café overlooking paddy fields across the river", "Evening bells around Virupaksha Temple gopuram"],
+    gettingAround: "Hire a bicycle or moped for the sprawling ruins; local auto-rickshaws cover longer stretches.",
+    localTip: "Start early and rest indoors between noon and 3 PM when granite boulders radiate peak heat.",
+  },
+  {
+    id: "oaxaca",
+    title: "Oaxaca",
+    region: "Sierra Madre · Mexico",
+    category: "City",
+    mood: "Warm colour",
+    stay: "4–5 rich days",
+    season: "October to April",
+    coordinates: "17°04′ N · 96°43′ W",
+    pace: "Moderate",
+    budget: "$",
+    image: "https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Vibrant streets and historic stonework under soft light",
+    note: "Smoky mezcal, terracotta walls, and open courtyards.",
+    description: "A city built around craft, markets, and conversation. Wander past sunlit pastel doorways, taste heirloom mole straight from the market stall, and take a slow day trip into the mountain villages.",
+    highlights: ["Morning hot chocolate and pan de yema in the market", "Courtyard galleries in the Jalatlaco neighbourhood", "Day trip to Monte Albán's mountain-top plaza", "Handwoven textile cooperatives in Teotitlán del Valle"],
+    gettingAround: "The historic centre is wonderfully walkable; shared colectivos reach surrounding craft towns.",
+    localTip: "Bring small bills for markets and ask permission before photographing artisans' looms.",
   },
 ];
 
@@ -222,8 +296,19 @@ function openPlace(placeId) {
   document.querySelector("#dialog-photo").style.backgroundImage = `url('${place.image}')`;
   document.querySelector("#dialog-photo").setAttribute("role", "img");
   document.querySelector("#dialog-photo").setAttribute("aria-label", place.imageAlt);
-  document.querySelector("#dialog-meta").innerHTML = [place.category, place.mood, place.stay, place.season]
+  document.querySelector("#dialog-meta").innerHTML = [place.category, place.mood, place.stay, place.season, `${place.pace} pace`, `Budget ${place.budget}`]
     .map((item) => `<span>${item}</span>`).join("");
+  const detailsEl = document.querySelector("#dialog-details");
+  if (detailsEl) {
+    const highlightsHtml = (place.highlights || []).map((h) => `<li>${h}</li>`).join("");
+    detailsEl.innerHTML = `
+      <div class="detail-coords">${place.coordinates || ""}</div>
+      <div class="detail-block"><h3>Why go slowly here</h3><ul>${highlightsHtml}</ul></div>
+      <div class="detail-grid">
+        <div class="detail-block"><h3>Getting around</h3><p>${place.gettingAround || ""}</p></div>
+        <div class="detail-block"><h3>Local field tip</h3><p>${place.localTip || ""}</p></div>
+      </div>`;
+  }
   updatePlaceSaveButton();
   placeDialog.showModal();
 }
