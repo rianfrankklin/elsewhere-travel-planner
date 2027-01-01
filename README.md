@@ -4,6 +4,15 @@
 
 Elsewhere is a zero-dependency, responsive front-end project. Browse handpicked places, narrow the collection by mood, search by name, save favourites, and sketch out a small trip plan. Your saved places and trip stay in this browser with `localStorage`.
 
+## What you can do
+
+- Explore a small destination collection with editorial notes and seasonal hints.
+- Filter by mood or use `/` to jump straight into search.
+- Save places and revisit them in the **Saved** filter.
+- Add route details and optional travel dates to a getaway plan.
+- Copy a compact version of the plan to share or keep in your notes.
+- Use the layout on a phone, tablet, or desktop; the core app works without a build tool.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static file server:
@@ -20,6 +29,10 @@ Then visit `http://localhost:4173`.
 - Responsive layout with keyboard-friendly controls and reduced-motion support.
 - Destination photography is loaded from Unsplash; an internet connection is needed for photos.
 - Planning data is intentionally local and editable in `app.js`.
+
+## Stack
+
+Semantic HTML, CSS custom properties, and modern browser JavaScript. No framework, third-party runtime library, API key, or backend is required.
 
 ## Deploy
 
