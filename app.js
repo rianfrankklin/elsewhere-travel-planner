@@ -102,6 +102,7 @@ const filterList = document.querySelector("#filter-list");
 const searchInput = document.querySelector("#destination-search");
 const toast = document.querySelector("#toast");
 const placeDialog = document.querySelector("#place-dialog");
+const planDialog = document.querySelector("#plan-dialog");
 let toastTimer;
 
 function renderFilters() {
@@ -207,6 +208,19 @@ function openPlace(placeId) {
   placeDialog.showModal();
 }
 
+function renderTrip() {
+  document.querySelector("#trip-name").textContent = state.trip.title;
+  document.querySelector("#route-start").textContent = state.trip.start;
+  document.querySelector("#route-end").textContent = state.trip.end;
+}
+
+function openTripEditor() {
+  document.querySelector("#trip-title-input").value = state.trip.title;
+  document.querySelector("#trip-start-input").value = state.trip.start;
+  document.querySelector("#trip-end-input").value = state.trip.end;
+  planDialog.showModal();
+}
+
 grid.addEventListener("click", (event) => {
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
@@ -221,8 +235,33 @@ placeDialog.querySelector(".dialog-close").addEventListener("click", () => place
 placeDialog.addEventListener("click", (event) => {
   if (event.target === placeDialog) placeDialog.close();
 });
+document.querySelector("#plan-button").addEventListener("click", openTripEditor);
+document.querySelector("#trip-open-button").addEventListener("click", openTripEditor);
+document.querySelector("#edit-trip-button").addEventListener("click", openTripEditor);
+planDialog.querySelector(".dialog-close").addEventListener("click", () => planDialog.close());
+planDialog.addEventListener("click", (event) => {
+  if (event.target === planDialog) planDialog.close();
+});
+document.querySelector("#trip-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  state.trip = {
+    title: String(formData.get("tripTitle") || "").trim() || "A long weekend away",
+    start: String(formData.get("tripStart") || "").trim() || "Somewhere close",
+    end: String(formData.get("tripEnd") || "").trim() || "Somewhere new",
+  };
+  try {
+    window.localStorage.setItem(storageKeys.trip, JSON.stringify(state.trip));
+  } catch {
+    showToast("Your plan is saved for this visit.");
+  }
+  renderTrip();
+  planDialog.close();
+  showToast("Your getaway plan is saved.");
+});
 
 renderPlaces();
+renderTrip();
 
 filterList.addEventListener("click", (event) => {
   const chip = event.target.closest("[data-category]");
