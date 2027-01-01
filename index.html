@@ -15,6 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
+    <script src="features.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,6 +81,29 @@
             <div class="trip-saved-preview" id="trip-saved-preview">Save places as you find them.</div>
             <div class="trip-card-bottom"><span><span class="trip-value" id="saved-count">0</span> saved places</span><span class="trip-card-caption" id="trip-dates">Keep it open. Keep it yours.</span></div>
             <div class="trip-card-deco" aria-hidden="true">E.</div>
+          </div>
+        </div>
+        <div class="planner-workbench section-wrap" id="planner-workbench">
+          <div class="wb-card" id="itinerary-module">
+            <div class="wb-head">
+              <div>
+                <span class="trip-kicker">DAY-BY-DAY ITINERARY</span>
+                <h3>Sketch your slow schedule</h3>
+              </div>
+              <button class="button-ghost wb-btn-sm" id="add-day-button" type="button">+ Add day</button>
+            </div>
+            <div class="itinerary-days" id="itinerary-days"></div>
+            <form class="inline-form" id="itinerary-form">
+              <select id="itin-day-select" aria-label="Select day"></select>
+              <select id="itin-slot-select" aria-label="Time of day">
+                <option value="Morning">Morning</option>
+                <option value="Midday">Midday</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+              </select>
+              <input id="itin-title-input" type="text" maxlength="70" placeholder="Add a stop, café, trail, or note…" required />
+              <button class="button-dark wb-btn-sm" type="submit">Add stop</button>
+            </form>
           </div>
         </div>
       </section>
