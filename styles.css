@@ -135,6 +135,7 @@ kbd { display: grid; place-items: center; width: 19px; height: 20px; border: 1px
 .button-dark span { color: #d9a48b; font-size: 15px; font-weight: 400; }
 .trip-card { position: relative; min-height: 249px; padding: 29px 32px 22px; overflow: hidden; background: var(--moss-dark); color: #faf8f0; box-shadow: 0 22px 50px #344e3a1c; }
 .trip-card-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; }
+.trip-actions { display: flex; gap: 7px; }
 .trip-kicker { color: #c3d0ba; font-size: 7px; font-weight: 600; letter-spacing: .17em; }
 .trip-card h3 { margin: 9px 0 0; font-family: var(--serif); font-size: 24px; font-weight: 500; }
 .icon-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #d9e0d466; border-radius: 50%; background: transparent; color: white; cursor: pointer; font-size: 15px; transition: transform .2s, background .2s; }

@@ -247,6 +247,22 @@ function openTripEditor() {
   planDialog.showModal();
 }
 
+async function copyTripSummary() {
+  const savedPlaces = destinations.filter((place) => state.saved.has(place.id)).map((place) => place.title);
+  const dateLine = state.trip.departure || state.trip.returnDate
+    ? `\nDates: ${state.trip.departure || "open"} to ${state.trip.returnDate || "open"}`
+    : "";
+  const savedLine = savedPlaces.length ? `\nSaved places: ${savedPlaces.join(", ")}` : "";
+  const summary = `elsewhere. — ${state.trip.title}\n${state.trip.start} → ${state.trip.end}${dateLine}${savedLine}`;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(summary);
+    showToast("Trip details copied to your clipboard.");
+  } catch {
+    showToast("Clipboard access is unavailable in this browser.");
+  }
+}
+
 grid.addEventListener("click", (event) => {
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
@@ -264,6 +280,7 @@ placeDialog.addEventListener("click", (event) => {
 document.querySelector("#plan-button").addEventListener("click", openTripEditor);
 document.querySelector("#trip-open-button").addEventListener("click", openTripEditor);
 document.querySelector("#edit-trip-button").addEventListener("click", openTripEditor);
+document.querySelector("#share-trip-button").addEventListener("click", copyTripSummary);
 planDialog.querySelector(".dialog-close").addEventListener("click", () => planDialog.close());
 planDialog.addEventListener("click", (event) => {
   if (event.target === planDialog) planDialog.close();
