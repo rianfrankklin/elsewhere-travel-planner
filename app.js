@@ -101,6 +101,7 @@ const grid = document.querySelector("#destination-grid");
 const filterList = document.querySelector("#filter-list");
 const searchInput = document.querySelector("#destination-search");
 const toast = document.querySelector("#toast");
+const placeDialog = document.querySelector("#place-dialog");
 let toastTimer;
 
 function renderFilters() {
@@ -182,9 +183,43 @@ function toggleSaved(placeId) {
   if (state.activePlace?.id === placeId) updatePlaceSaveButton();
 }
 
+function updatePlaceSaveButton() {
+  const button = document.querySelector("#dialog-save");
+  if (!state.activePlace) return;
+  const isSaved = state.saved.has(state.activePlace.id);
+  button.innerHTML = isSaved ? 'Saved for later <span aria-hidden="true">♥</span>' : 'Save this place <span aria-hidden="true">♡</span>';
+  button.setAttribute("aria-pressed", String(isSaved));
+}
+
+function openPlace(placeId) {
+  const place = destinations.find((item) => item.id === placeId);
+  if (!place) return;
+  state.activePlace = place;
+  document.querySelector("#dialog-region").innerHTML = `<span class="eyebrow-line"></span>${place.region}`;
+  document.querySelector("#dialog-title").textContent = place.title;
+  document.querySelector("#dialog-description").textContent = place.description;
+  document.querySelector("#dialog-photo").style.backgroundImage = `url('${place.image}')`;
+  document.querySelector("#dialog-photo").setAttribute("role", "img");
+  document.querySelector("#dialog-photo").setAttribute("aria-label", place.imageAlt);
+  document.querySelector("#dialog-meta").innerHTML = [place.category, place.mood, place.stay, place.season]
+    .map((item) => `<span>${item}</span>`).join("");
+  updatePlaceSaveButton();
+  placeDialog.showModal();
+}
+
 grid.addEventListener("click", (event) => {
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) toggleSaved(saveButton.dataset.save);
+  const openButton = event.target.closest("[data-open]");
+  if (openButton) openPlace(openButton.dataset.open);
+});
+
+document.querySelector("#dialog-save").addEventListener("click", () => {
+  if (state.activePlace) toggleSaved(state.activePlace.id);
+});
+placeDialog.querySelector(".dialog-close").addEventListener("click", () => placeDialog.close());
+placeDialog.addEventListener("click", (event) => {
+  if (event.target === placeDialog) placeDialog.close();
 });
 
 renderPlaces();
