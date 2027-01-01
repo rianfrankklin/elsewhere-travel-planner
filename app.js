@@ -367,6 +367,12 @@ document.querySelector("#destination-sort").addEventListener("change", (event) =
   state.sort = event.currentTarget.value;
   renderDestinations();
 });
+document.querySelector("#surprise-button").addEventListener("click", () => {
+  const choices = getVisibleDestinations();
+  const pool = choices.length ? choices : destinations;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  openPlace(pick.id);
+});
 
 document.addEventListener("keydown", (event) => {
   const target = event.target;
