@@ -156,6 +156,7 @@ kbd { display: grid; place-items: center; width: 19px; height: 20px; border: 1px
 .route-dash { position: absolute; top: 23px; left: 14px; right: 15px; border-top: 1px dashed #a6b49b99; }
 .route-dash::after { content: "✳"; position: absolute; top: -11px; left: 48%; padding: 0 7px; background: var(--moss-dark); color: #b2c3a9; font-size: 12px; }
 .route-labels { position: absolute; top: 39px; right: 0; left: 0; display: flex; justify-content: space-between; color: #dbe2d5; font-size: 9px; }
+.trip-saved-preview { position: relative; z-index: 1; min-height: 12px; margin: -5px 0 11px; color: #b8c5b2; font-size: 8px; letter-spacing: .025em; }
 .trip-card-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #dbe2d533; color: #d1dacd; font-size: 8px; }
 .trip-value { color: #e5b093; font-family: var(--serif); font-size: 18px; }
 .trip-card-caption { align-self: center; color: #b8c5b2; font-family: var(--serif); font-size: 10px; font-style: italic; }

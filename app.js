@@ -178,6 +178,7 @@ function renderPlaces() {
   renderDestinations();
   document.querySelector("#saved-count").textContent = String(state.saved.size);
   document.querySelector("#trip-count").textContent = String(state.saved.size);
+  renderTrip();
 }
 
 function showToast(message) {
@@ -231,6 +232,11 @@ function renderTrip() {
   document.querySelector("#trip-name").textContent = state.trip.title;
   document.querySelector("#route-start").textContent = state.trip.start;
   document.querySelector("#route-end").textContent = state.trip.end;
+  const savedNames = destinations.filter((place) => state.saved.has(place.id)).map((place) => place.title);
+  const extraSavedCount = Math.max(0, savedNames.length - 3);
+  document.querySelector("#trip-saved-preview").textContent = savedNames.length
+    ? `${savedNames.slice(0, 3).join(" · ")}${extraSavedCount ? ` · +${extraSavedCount} more` : ""}`
+    : "Save places as you find them.";
   const dates = [state.trip.departure, state.trip.returnDate].filter(Boolean).map((value) => {
     const [year, month, day] = value.split("-").map(Number);
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
