@@ -213,4 +213,123 @@
   });
 
   renderPacking();
+
+  /* ---------------- 3. Travel Budget Estimator ---------------- */
+  const BUDGET_KEY = "elsewhere:budget:v1";
+  const currencyMeta = {
+    INR: { symbol: "₹", locale: "en-IN", stay: 3800, food: 1200, transit: 500, exp: 800 },
+    USD: { symbol: "$", locale: "en-US", stay: 120, food: 45, transit: 18, exp: 30 },
+    EUR: { symbol: "€", locale: "de-DE", stay: 110, food: 40, transit: 15, exp: 25 },
+  };
+  const defaultBudget = { currency: "INR", travelers: 2, nights: 3, stay: 3800, food: 1200, transit: 500, exp: 800 };
+  const storedBudget = safeRead(BUDGET_KEY, null);
+  let budget = storedBudget && typeof storedBudget === "object"
+    ? {
+        currency: currencyMeta[storedBudget.currency] ? storedBudget.currency : defaultBudget.currency,
+        travelers: Math.max(1, Math.min(20, Number(storedBudget.travelers) || defaultBudget.travelers)),
+        nights: Math.max(1, Math.min(60, Number(storedBudget.nights) || defaultBudget.nights)),
+        stay: Math.max(0, Number(storedBudget.stay) >= 0 ? Number(storedBudget.stay) : defaultBudget.stay),
+        food: Math.max(0, Number(storedBudget.food) >= 0 ? Number(storedBudget.food) : defaultBudget.food),
+        transit: Math.max(0, Number(storedBudget.transit) >= 0 ? Number(storedBudget.transit) : defaultBudget.transit),
+        exp: Math.max(0, Number(storedBudget.exp) >= 0 ? Number(storedBudget.exp) : defaultBudget.exp),
+      }
+    : { ...defaultBudget };
+
+  const bCurrency = document.querySelector("#budget-currency");
+  const bTravelers = document.querySelector("#budget-travelers");
+  const bNights = document.querySelector("#budget-nights");
+  const bStay = document.querySelector("#budget-stay");
+  const bFood = document.querySelector("#budget-food");
+  const bTransit = document.querySelector("#budget-transit");
+  const bExp = document.querySelector("#budget-exp");
+
+  const fmtMoney = (amount, code) => {
+    const meta = currencyMeta[code] || currencyMeta.INR;
+    const rounded = Math.round(amount);
+    return `${meta.symbol}${rounded.toLocaleString(meta.locale)}`;
+  };
+
+  function syncBudgetInputs() {
+    if (!bCurrency) return;
+    bCurrency.value = budget.currency;
+    bTravelers.value = String(budget.travelers);
+    bNights.value = String(budget.nights);
+    bStay.value = String(budget.stay);
+    bFood.value = String(budget.food);
+    bTransit.value = String(budget.transit);
+    bExp.value = String(budget.exp);
+  }
+
+  function renderBudget() {
+    if (!bCurrency) return;
+    const days = budget.nights + 1;
+    const stayTotal = budget.stay * budget.nights;
+    const foodTotal = budget.food * days * budget.travelers;
+    const transitTotal = budget.transit * days * budget.travelers;
+    const expTotal = budget.exp * days * budget.travelers;
+    const grandTotal = stayTotal + foodTotal + transitTotal + expTotal;
+    const perPerson = budget.travelers ? grandTotal / budget.travelers : grandTotal;
+    const perDay = days ? grandTotal / days : grandTotal;
+
+    const totalEl = document.querySelector("#budget-total");
+    const ppEl = document.querySelector("#budget-per-person");
+    const pdEl = document.querySelector("#budget-per-day");
+    if (totalEl) totalEl.textContent = fmtMoney(grandTotal, budget.currency);
+    if (ppEl) ppEl.textContent = fmtMoney(perPerson, budget.currency);
+    if (pdEl) pdEl.textContent = fmtMoney(perDay, budget.currency);
+
+    const pct = (val) => (grandTotal > 0 ? ((val / grandTotal) * 100).toFixed(1) : "0");
+    document.querySelector("#seg-stay")?.style.setProperty("width", `${pct(stayTotal)}%`);
+    document.querySelector("#seg-food")?.style.setProperty("width", `${pct(foodTotal)}%`);
+    document.querySelector("#seg-transit")?.style.setProperty("width", `${pct(transitTotal)}%`);
+    document.querySelector("#seg-exp")?.style.setProperty("width", `${pct(expTotal)}%`);
+
+    const legendEl = document.querySelector("#budget-legend");
+    if (legendEl) {
+      const items = [
+        { cls: "seg-stay", label: "Stay", val: stayTotal },
+        { cls: "seg-food", label: "Food", val: foodTotal },
+        { cls: "seg-transit", label: "Transit", val: transitTotal },
+        { cls: "seg-exp", label: "Experiences", val: expTotal },
+      ];
+      legendEl.innerHTML = items.map((it) => `
+        <span class="legend-item">
+          <i class="legend-dot ${it.cls}" aria-hidden="true"></i>
+          <span>${it.label} · <strong>${fmtMoney(it.val, budget.currency)}</strong></span>
+        </span>`).join("");
+    }
+  }
+
+  function saveBudget() {
+    safeWrite(BUDGET_KEY, budget);
+    renderBudget();
+  }
+
+  bCurrency?.addEventListener("change", () => {
+    const next = bCurrency.value;
+    if (!currencyMeta[next]) return;
+    const preset = currencyMeta[next];
+    budget = { ...budget, currency: next, stay: preset.stay, food: preset.food, transit: preset.transit, exp: preset.exp };
+    syncBudgetInputs();
+    saveBudget();
+    notify(`Budget switched to ${next}.`);
+  });
+
+  const bindBudgetField = (el, key, min, max) => {
+    el?.addEventListener("input", () => {
+      const parsed = Number(el.value);
+      if (Number.isNaN(parsed)) return;
+      budget[key] = Math.max(min, max ? Math.min(max, parsed) : parsed);
+      saveBudget();
+    });
+  };
+  bindBudgetField(bTravelers, "travelers", 1, 20);
+  bindBudgetField(bNights, "nights", 1, 60);
+  bindBudgetField(bStay, "stay", 0);
+  bindBudgetField(bFood, "food", 0);
+  bindBudgetField(bTransit, "transit", 0);
+  bindBudgetField(bExp, "exp", 0);
+
+  syncBudgetInputs();
+  renderBudget();
 })();

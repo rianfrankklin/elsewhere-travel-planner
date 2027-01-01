@@ -129,6 +129,43 @@
               <button class="button-dark wb-btn-sm" type="submit">Add item</button>
             </form>
           </div>
+
+          <div class="wb-card" id="budget-module">
+            <div class="wb-head">
+              <div>
+                <span class="trip-kicker">BUDGET ESTIMATOR</span>
+                <h3>Keep spending unhurried</h3>
+              </div>
+              <label class="budget-currency-wrap">
+                <span>Currency</span>
+                <select id="budget-currency" aria-label="Currency">
+                  <option value="INR">INR ₹</option>
+                  <option value="USD">USD $</option>
+                  <option value="EUR">EUR €</option>
+                </select>
+              </label>
+            </div>
+            <div class="budget-inputs">
+              <label>Travelers<input id="budget-travelers" type="number" min="1" max="20" step="1" /></label>
+              <label>Nights<input id="budget-nights" type="number" min="1" max="60" step="1" /></label>
+              <label>Stay / night<input id="budget-stay" type="number" min="0" step="50" /></label>
+              <label>Food &amp; Coffee / day<input id="budget-food" type="number" min="0" step="50" /></label>
+              <label>Local Transit / day<input id="budget-transit" type="number" min="0" step="20" /></label>
+              <label>Experiences / day<input id="budget-exp" type="number" min="0" step="50" /></label>
+            </div>
+            <div class="budget-bar" id="budget-bar" aria-label="Cost breakdown bar">
+              <span class="seg-stay" id="seg-stay"></span>
+              <span class="seg-food" id="seg-food"></span>
+              <span class="seg-transit" id="seg-transit"></span>
+              <span class="seg-exp" id="seg-exp"></span>
+            </div>
+            <div class="budget-legend" id="budget-legend"></div>
+            <div class="budget-totals">
+              <div><span class="trip-kicker">TOTAL ESTIMATE</span><strong id="budget-total">₹0</strong></div>
+              <div><span class="trip-kicker">PER PERSON</span><strong id="budget-per-person">₹0</strong></div>
+              <div><span class="trip-kicker">PER DAY</span><strong id="budget-per-day">₹0</strong></div>
+            </div>
+          </div>
         </div>
       </section>
 
