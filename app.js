@@ -1,0 +1,156 @@
+const destinations = [
+  {
+    id: "vernazza",
+    title: "Vernazza",
+    region: "Ligurian coast · Italy",
+    category: "Coast",
+    mood: "Sea air",
+    stay: "3–5 easy days",
+    season: "Late May to September",
+    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Pastel houses tucked into the Ligurian coastline",
+    note: "The water changes colour by the hour.",
+    description: "A small harbour, steep lanes, and the kind of long lunch that quietly becomes the whole afternoon. Come early for the path above the sea, then let the day decide the rest.",
+  },
+  {
+    id: "kyoto",
+    title: "Kyoto",
+    region: "Kansai · Japan",
+    category: "City",
+    mood: "Quiet mornings",
+    stay: "4–6 unhurried days",
+    season: "March to May · October",
+    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Traditional Kyoto street framed by a wooden temple gate",
+    note: "Let the first train take you somewhere.",
+    description: "A city best met on foot, before the shutters open. Follow the river north, linger in a garden, and leave a full morning for getting pleasantly lost in the old lanes.",
+  },
+  {
+    id: "lofoten",
+    title: "Lofoten",
+    region: "Nordland · Norway",
+    category: "Nature",
+    mood: "Wide open",
+    stay: "5–7 days",
+    season: "June to August · February",
+    image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Quiet northern landscape beneath a wide open sky",
+    note: "There is a lot of sky out here.",
+    description: "A chain of islands where the mountains lean straight into the sea. Take the slower road between fishing villages, bring a warm layer, and keep an eye on the changing light.",
+  },
+  {
+    id: "azenhas",
+    title: "Azenhas do Mar",
+    region: "Sintra coast · Portugal",
+    category: "Slow",
+    mood: "Do very little",
+    stay: "2–4 soft days",
+    season: "April to October",
+    image: "https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "White coastal village above the Atlantic",
+    note: "A good book and nowhere else to be.",
+    description: "A whitewashed village perched above a salty Atlantic pool. Arrive with a book, walk down to the water when the tide is kind, and stay for the last light on the cliffs.",
+  },
+  {
+    id: "copenhagen",
+    title: "Copenhagen",
+    region: "Zealand · Denmark",
+    category: "City",
+    mood: "Neighbourhood walks",
+    stay: "3–5 days",
+    season: "May to September",
+    image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "Colourful waterfront buildings along a Copenhagen canal",
+    note: "A city that makes a bike feel like a key.",
+    description: "A harbour city made for small discoveries: bakery windows, design shops, swimming ladders, and a bench you decide to keep. Take the bike lanes slowly and follow the water.",
+  },
+  {
+    id: "milos",
+    title: "Milos",
+    region: "Cyclades · Greece",
+    category: "Coast",
+    mood: "Salt and stone",
+    stay: "4–6 sunlit days",
+    season: "May to October",
+    image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=82",
+    imageAlt: "White Cycladic houses looking out over a blue sea",
+    note: "Find a different cove every morning.",
+    description: "Lunar rock, fishing villages, and hidden coves reached by a little patience. Rent a small car, pack water and fruit, and leave the afternoon open for a swim.",
+  },
+];
+
+const categories = ["All", "Coast", "City", "Nature", "Slow", "Saved"];
+const storageKeys = { saved: "elsewhere:saved:v1", trip: "elsewhere:trip:v1" };
+const readStorage = (key, fallback) => {
+  try {
+    const value = window.localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+const state = {
+  category: "All",
+  query: "",
+  saved: new Set(Array.isArray(readStorage(storageKeys.saved, [])) ? readStorage(storageKeys.saved, []) : []),
+  activePlace: null,
+  trip: readStorage(storageKeys.trip, { title: "A long weekend away", start: "Somewhere close", end: "Somewhere new" }),
+};
+
+const grid = document.querySelector("#destination-grid");
+const filterList = document.querySelector("#filter-list");
+const searchInput = document.querySelector("#destination-search");
+
+function renderFilters() {
+  filterList.innerHTML = categories.map((category) => `
+    <button class="filter-chip${state.category === category ? " is-selected" : ""}" type="button"
+      data-category="${category}" aria-pressed="${state.category === category}">${category}</button>`).join("");
+}
+
+function getVisibleDestinations() {
+  const normalizedQuery = state.query.trim().toLocaleLowerCase();
+  return destinations.filter((place) => {
+    const matchesCategory = state.category === "All"
+      || (state.category === "Saved" ? state.saved.has(place.id) : place.category === state.category);
+    const searchable = `${place.title} ${place.region} ${place.category} ${place.mood}`.toLocaleLowerCase();
+    return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
+  });
+}
+
+function renderDestinations() {
+  const visible = getVisibleDestinations();
+  if (!visible.length) {
+    const hasSearch = state.query.trim().length > 0;
+    grid.innerHTML = `<div class="empty-state"><strong>${hasSearch ? "No place found just yet." : "Your little list is waiting."}</strong><p>${hasSearch ? "Try another place, region, or feeling." : "Save a destination with the heart and it will find its way here."}</p></div>`;
+    document.querySelector("#result-count").textContent = hasSearch ? "No matches this time" : "Nothing saved just yet";
+    return;
+  }
+
+  grid.innerHTML = visible.map((place, index) => {
+    const isSaved = state.saved.has(place.id);
+    return `
+      <article class="destination-card" style="animation-delay:${Math.min(index * 45, 225)}ms">
+        <div class="card-image-wrap">
+          <div class="card-image" role="img" aria-label="${place.imageAlt}" style="background-image:url('${place.image}')"></div>
+          <span class="card-number">E / ${String(destinations.indexOf(place) + 1).padStart(2, "0")}</span>
+          <button class="save-button${isSaved ? " is-saved" : ""}" type="button" data-save="${place.id}"
+            aria-label="${isSaved ? "Remove " + place.title + " from saved places" : "Save " + place.title}"
+            aria-pressed="${isSaved}">${isSaved ? "♥" : "♡"}</button>
+          <span class="card-image-caption">${place.note}</span>
+        </div>
+        <div class="card-content"><div><p class="card-region">${place.region}</p><h3 class="card-title">${place.title}</h3><p class="card-detail">${place.stay}</p></div><span class="card-mood">${place.mood}</span></div>
+        <button class="card-open" type="button" data-open="${place.id}">A little more about it <span aria-hidden="true">↗</span></button>
+      </article>`;
+  }).join("");
+
+  const countLabel = visible.length === 1 ? "1 considered place" : `${visible.length} considered places`;
+  document.querySelector("#result-count").textContent = countLabel;
+}
+
+function renderPlaces() {
+  renderFilters();
+  renderDestinations();
+}
+
+renderPlaces();
+
