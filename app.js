@@ -154,3 +154,25 @@ function renderPlaces() {
 
 renderPlaces();
 
+filterList.addEventListener("click", (event) => {
+  const chip = event.target.closest("[data-category]");
+  if (!chip) return;
+  state.category = chip.dataset.category;
+  renderPlaces();
+});
+
+searchInput.addEventListener("input", () => {
+  state.query = searchInput.value;
+  renderDestinations();
+});
+
+document.addEventListener("keydown", (event) => {
+  const target = event.target;
+  const isTyping = target instanceof HTMLElement
+    && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+  if (event.key === "/" && !isTyping && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    searchInput.focus();
+  }
+});
+
