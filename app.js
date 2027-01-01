@@ -100,6 +100,8 @@ const state = {
 const grid = document.querySelector("#destination-grid");
 const filterList = document.querySelector("#filter-list");
 const searchInput = document.querySelector("#destination-search");
+const toast = document.querySelector("#toast");
+let toastTimer;
 
 function renderFilters() {
   filterList.innerHTML = categories.map((category) => `
@@ -150,7 +152,40 @@ function renderDestinations() {
 function renderPlaces() {
   renderFilters();
   renderDestinations();
+  document.querySelector("#saved-count").textContent = String(state.saved.size);
+  document.querySelector("#trip-count").textContent = String(state.saved.size);
 }
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
+}
+
+function toggleSaved(placeId) {
+  const place = destinations.find((item) => item.id === placeId);
+  if (!place) return;
+  if (state.saved.has(placeId)) {
+    state.saved.delete(placeId);
+    showToast(`${place.title} removed from your saved places.`);
+  } else {
+    state.saved.add(placeId);
+    showToast(`${place.title} saved for later.`);
+  }
+  try {
+    window.localStorage.setItem(storageKeys.saved, JSON.stringify([...state.saved]));
+  } catch {
+    showToast("Saved for this visit. Browser storage is unavailable.");
+  }
+  renderPlaces();
+  if (state.activePlace?.id === placeId) updatePlaceSaveButton();
+}
+
+grid.addEventListener("click", (event) => {
+  const saveButton = event.target.closest("[data-save]");
+  if (saveButton) toggleSaved(saveButton.dataset.save);
+});
 
 renderPlaces();
 
