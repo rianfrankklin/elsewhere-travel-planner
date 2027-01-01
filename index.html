@@ -105,6 +105,30 @@
               <button class="button-dark wb-btn-sm" type="submit">Add stop</button>
             </form>
           </div>
+
+          <div class="wb-card" id="packing-module">
+            <div class="wb-head">
+              <div>
+                <span class="trip-kicker">PACKING LIST</span>
+                <h3>Pack light, leave room</h3>
+              </div>
+              <div class="pack-summary">
+                <span id="pack-count">0 / 0 packed</span>
+                <button class="button-ghost wb-btn-sm" id="reset-pack-button" type="button">Reset checks</button>
+              </div>
+            </div>
+            <div class="pack-progress-track" aria-hidden="true"><div class="pack-progress-fill" id="pack-progress-fill"></div></div>
+            <div class="pack-groups" id="pack-groups"></div>
+            <form class="inline-form pack-form" id="pack-form">
+              <select id="pack-cat-select" aria-label="Packing category">
+                <option value="Essentials">Essentials</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Slow Travel">Slow Travel</option>
+              </select>
+              <input id="pack-item-input" type="text" maxlength="50" placeholder="Add a packing item…" required />
+              <button class="button-dark wb-btn-sm" type="submit">Add item</button>
+            </form>
+          </div>
         </div>
       </section>
 

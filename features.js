@@ -127,4 +127,90 @@
   });
 
   renderItinerary();
+
+  /* ---------------- 2. Smart Packing Checklist ---------------- */
+  const PACK_KEY = "elsewhere:packing:v1";
+  const defaultPacking = [
+    { id: "p1", cat: "Essentials", text: "Passport / ID & travel cards", done: false },
+    { id: "p2", cat: "Essentials", text: "Universal charger & power bank", done: false },
+    { id: "p3", cat: "Essentials", text: "Refillable water bottle", done: false },
+    { id: "p4", cat: "Clothing", text: "Comfortable walking shoes", done: false },
+    { id: "p5", cat: "Clothing", text: "Light windproof layer", done: false },
+    { id: "p6", cat: "Clothing", text: "Packable sun hat or scarf", done: false },
+    { id: "p7", cat: "Slow Travel", text: "Paperback book & pen", done: false },
+    { id: "p8", cat: "Slow Travel", text: "Small pocket notebook", done: false },
+    { id: "p9", cat: "Slow Travel", text: "Canvas tote for local markets", done: false },
+  ];
+  let packing = safeRead(PACK_KEY, defaultPacking);
+  if (!Array.isArray(packing)) packing = defaultPacking;
+
+  const packGroupsEl = document.querySelector("#pack-groups");
+  const packCountEl = document.querySelector("#pack-count");
+  const packFillEl = document.querySelector("#pack-progress-fill");
+
+  function savePacking() {
+    safeWrite(PACK_KEY, packing);
+    renderPacking();
+  }
+
+  function renderPacking() {
+    if (!packGroupsEl) return;
+    const total = packing.length;
+    const doneCount = packing.filter((i) => i.done).length;
+    if (packCountEl) packCountEl.textContent = `${doneCount} / ${total} packed`;
+    if (packFillEl) packFillEl.style.width = total ? `${Math.round((doneCount / total) * 100)}%` : "0%";
+
+    const cats = ["Essentials", "Clothing", "Slow Travel"];
+    packGroupsEl.innerHTML = cats.map((cat) => {
+      const list = packing.filter((i) => i.cat === cat);
+      return `
+        <div class="pack-col">
+          <h4>${cat}</h4>
+          <ul class="pack-list">
+            ${list.map((item) => `
+              <li class="pack-item${item.done ? " is-done" : ""}">
+                <label>
+                  <input type="checkbox" data-pack-toggle="${escapeHtml(item.id)}" ${item.done ? "checked" : ""} />
+                  <span>${escapeHtml(item.text)}</span>
+                </label>
+                <button type="button" class="mini-del" data-pack-del="${escapeHtml(item.id)}" aria-label="Remove item">×</button>
+              </li>`).join("")}
+          </ul>
+        </div>`;
+    }).join("");
+  }
+
+  packGroupsEl?.addEventListener("change", (e) => {
+    const id = e.target.dataset?.packToggle;
+    if (!id) return;
+    packing = packing.map((i) => (i.id === id ? { ...i, done: !i.done } : i));
+    savePacking();
+  });
+
+  packGroupsEl?.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-pack-del]");
+    if (!del) return;
+    packing = packing.filter((i) => i.id !== del.dataset.packDel);
+    savePacking();
+  });
+
+  document.querySelector("#pack-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cat = document.querySelector("#pack-cat-select").value;
+    const input = document.querySelector("#pack-item-input");
+    const text = input.value.trim().slice(0, 50);
+    if (!text) return;
+    packing.push({ id: `pk-${Date.now()}`, cat, text, done: false });
+    input.value = "";
+    savePacking();
+    notify(`Added "${text}" to ${cat}.`);
+  });
+
+  document.querySelector("#reset-pack-button")?.addEventListener("click", () => {
+    packing = packing.map((i) => ({ ...i, done: false }));
+    savePacking();
+    notify("Packing checkmarks reset.");
+  });
+
+  renderPacking();
 })();
