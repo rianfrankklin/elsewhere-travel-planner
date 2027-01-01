@@ -106,6 +106,7 @@ const cleanTripValue = (value, fallback, maxLength) => typeof value === "string"
 const state = {
   category: "All",
   query: "",
+  sort: "featured",
   saved: new Set(Array.isArray(storedSaved) ? storedSaved.filter((id) => destinations.some((place) => place.id === id)) : []),
   activePlace: null,
   trip: {
@@ -133,12 +134,13 @@ function renderFilters() {
 
 function getVisibleDestinations() {
   const normalizedQuery = state.query.trim().toLocaleLowerCase();
-  return destinations.filter((place) => {
+  const visible = destinations.filter((place) => {
     const matchesCategory = state.category === "All"
       || (state.category === "Saved" ? state.saved.has(place.id) : place.category === state.category);
     const searchable = `${place.title} ${place.region} ${place.category} ${place.mood}`.toLocaleLowerCase();
     return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
   });
+  return state.sort === "name" ? visible.sort((a, b) => a.title.localeCompare(b.title)) : visible;
 }
 
 function renderDestinations() {
@@ -343,6 +345,11 @@ filterList.addEventListener("click", (event) => {
 
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
+  renderDestinations();
+});
+
+document.querySelector("#destination-sort").addEventListener("change", (event) => {
+  state.sort = event.currentTarget.value;
   renderDestinations();
 });
 
