@@ -316,4 +316,15 @@ kbd { display: grid; place-items: center; width: 19px; height: 20px; border: 1px
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+@media (prefers-contrast: more) {
+  :root { --line: #adb5aa; --ink-soft: #354b3c; }
+  .filter-chip, .card-mood, .search-box { border-color: #909b90; }
+  .section-aside, .hero-intro, .trip-copy, .notes-copy > p:not(.eyebrow) { color: #405445; }
+}
+@media (forced-colors: active) {
+  .brand-mark, .brand-mark::before, .brand-mark::after, .brand-mark span::before, .brand-mark span::after { forced-color-adjust: none; }
+  .filter-chip.is-selected, .button-dark { border: 1px solid ButtonText; }
+  .save-button, .icon-button { border: 1px solid ButtonText; }
+  .card-image-wrap::after { display: none; }
+}
 
