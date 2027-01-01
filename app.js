@@ -260,6 +260,30 @@ document.querySelector("#trip-form").addEventListener("submit", (event) => {
   showToast("Your getaway plan is saved.");
 });
 
+const menuToggle = document.querySelector("#menu-toggle");
+const mobileMenu = document.querySelector("#mobile-menu");
+menuToggle.addEventListener("click", () => {
+  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+  mobileMenu.hidden = isExpanded;
+});
+mobileMenu.addEventListener("click", (event) => {
+  if (!event.target.closest("a")) return;
+  mobileMenu.hidden = true;
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open navigation");
+});
+
+document.querySelectorAll(".nav-link, .mobile-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    const target = link.getAttribute("href");
+    document.querySelectorAll(".nav-link").forEach((navLink) => {
+      navLink.classList.toggle("is-active", navLink.getAttribute("href") === target);
+    });
+  });
+});
+
 renderPlaces();
 renderTrip();
 
