@@ -286,6 +286,13 @@ grid.addEventListener("click", (event) => {
     renderPlaces();
   }
 });
+grid.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.classList.contains("card-image")) return;
+  image.classList.add("is-unavailable");
+  image.alt = "Destination photo unavailable";
+  image.closest(".card-image-wrap")?.classList.add("has-image-fallback");
+}, true);
 
 document.querySelector("#dialog-save").addEventListener("click", () => {
   if (state.activePlace) toggleSaved(state.activePlace.id);
