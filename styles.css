@@ -124,6 +124,8 @@ kbd { display: grid; place-items: center; width: 19px; height: 20px; border: 1px
 .empty-state { grid-column: 1 / -1; padding: 60px 25px; border: 1px dashed #ccd1c7; color: var(--ink-soft); text-align: center; }
 .empty-state strong { display: block; margin-bottom: 8px; color: var(--ink); font-family: var(--serif); font-size: 24px; font-weight: 500; }
 .empty-state p { margin: 0; font-size: 11px; }
+.empty-reset { margin-top: 20px; padding: 9px 0; border: 0; border-bottom: 1px solid #aab3a8; background: transparent; color: var(--ink); cursor: pointer; font-size: 10px; font-weight: 600; }
+.empty-reset span { margin-left: 12px; color: var(--clay); font-size: 14px; }
 .collection-end { display: flex; align-items: center; gap: 15px; margin-top: 47px; color: #8b9387; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
 .collection-line { flex: 1; height: 1px; background: var(--line); }
 

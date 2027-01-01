@@ -147,7 +147,7 @@ function renderDestinations() {
   const visible = getVisibleDestinations();
   if (!visible.length) {
     const hasSearch = state.query.trim().length > 0;
-    grid.innerHTML = `<div class="empty-state"><strong>${hasSearch ? "No place found just yet." : "Your little list is waiting."}</strong><p>${hasSearch ? "Try another place, region, or feeling." : "Save a destination with the heart and it will find its way here."}</p></div>`;
+    grid.innerHTML = `<div class="empty-state"><strong>${hasSearch ? "No place found just yet." : "Your little list is waiting."}</strong><p>${hasSearch ? "Try another place, region, or feeling." : "Save a destination with the heart and it will find its way here."}</p><button class="empty-reset" type="button" data-reset>Show all places <span aria-hidden="true">↗</span></button></div>`;
     document.querySelector("#result-count").textContent = hasSearch ? "No matches this time" : "Nothing saved just yet";
     return;
   }
@@ -270,6 +270,15 @@ grid.addEventListener("click", (event) => {
   if (saveButton) toggleSaved(saveButton.dataset.save);
   const openButton = event.target.closest("[data-open]");
   if (openButton) openPlace(openButton.dataset.open);
+  const resetButton = event.target.closest("[data-reset]");
+  if (resetButton) {
+    state.category = "All";
+    state.query = "";
+    state.sort = "featured";
+    searchInput.value = "";
+    document.querySelector("#destination-sort").value = "featured";
+    renderPlaces();
+  }
 });
 
 document.querySelector("#dialog-save").addEventListener("click", () => {
