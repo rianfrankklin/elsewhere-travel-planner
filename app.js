@@ -89,12 +89,30 @@ const readStorage = (key, fallback) => {
     return fallback;
   }
 };
+const writeStorage = (key, value) => {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+};
+const storedSaved = readStorage(storageKeys.saved, []);
+const storedTrip = readStorage(storageKeys.trip, {});
+const defaultTrip = { title: "A long weekend away", start: "Somewhere close", end: "Somewhere new" };
+const cleanTripValue = (value, fallback, maxLength) => typeof value === "string"
+  ? value.trim().slice(0, maxLength) || fallback
+  : fallback;
 const state = {
   category: "All",
   query: "",
-  saved: new Set(Array.isArray(readStorage(storageKeys.saved, [])) ? readStorage(storageKeys.saved, []) : []),
+  saved: new Set(Array.isArray(storedSaved) ? storedSaved.filter((id) => destinations.some((place) => place.id === id)) : []),
   activePlace: null,
-  trip: readStorage(storageKeys.trip, { title: "A long weekend away", start: "Somewhere close", end: "Somewhere new" }),
+  trip: {
+    title: cleanTripValue(storedTrip?.title, defaultTrip.title, 48),
+    start: cleanTripValue(storedTrip?.start, defaultTrip.start, 40),
+    end: cleanTripValue(storedTrip?.end, defaultTrip.end, 40),
+  },
 };
 
 const grid = document.querySelector("#destination-grid");
@@ -175,13 +193,10 @@ function toggleSaved(placeId) {
     state.saved.add(placeId);
     showToast(`${place.title} saved for later.`);
   }
-  try {
-    window.localStorage.setItem(storageKeys.saved, JSON.stringify([...state.saved]));
-  } catch {
-    showToast("Saved for this visit. Browser storage is unavailable.");
-  }
+  const stored = writeStorage(storageKeys.saved, [...state.saved]);
   renderPlaces();
   if (state.activePlace?.id === placeId) updatePlaceSaveButton();
+  if (!stored) showToast("Saved for this visit. Browser storage is unavailable.");
 }
 
 function updatePlaceSaveButton() {
@@ -250,14 +265,10 @@ document.querySelector("#trip-form").addEventListener("submit", (event) => {
     start: String(formData.get("tripStart") || "").trim() || "Somewhere close",
     end: String(formData.get("tripEnd") || "").trim() || "Somewhere new",
   };
-  try {
-    window.localStorage.setItem(storageKeys.trip, JSON.stringify(state.trip));
-  } catch {
-    showToast("Your plan is saved for this visit.");
-  }
+  const stored = writeStorage(storageKeys.trip, state.trip);
   renderTrip();
   planDialog.close();
-  showToast("Your getaway plan is saved.");
+  showToast(stored ? "Your getaway plan is saved." : "Your plan is saved for this visit.");
 });
 
 const menuToggle = document.querySelector("#menu-toggle");
