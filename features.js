@@ -399,4 +399,34 @@
   });
 
   renderNotes();
+
+  /* ---------------- 5. Evening Reading Mode ---------------- */
+  const THEME_KEY = "elsewhere:theme:v1";
+  const themeBtn = document.querySelector("#theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode) {
+    const isDark = mode === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#151c18" : "#f6f4ed");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to paper light mode" : "Switch to evening reading mode");
+      const icon = themeBtn.querySelector(".theme-icon");
+      const label = themeBtn.querySelector(".theme-label");
+      if (icon) icon.textContent = isDark ? "☀" : "☾";
+      if (label) label.textContent = isDark ? "Paper" : "Evening";
+    }
+  }
+
+  const savedTheme = safeRead(THEME_KEY, null);
+  const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+  applyTheme(initialTheme);
+
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    safeWrite(THEME_KEY, next);
+    applyTheme(next);
+    notify(next === "dark" ? "Evening reading mode on." : "Paper light mode on.");
+  });
 })();

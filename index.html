@@ -29,12 +29,18 @@
         <a class="nav-link" href="#your-trip">Your trip <span class="trip-count" id="trip-count">0</span></a>
         <a class="nav-link" href="#notes">Field notes</a>
       </nav>
-      <button class="header-cta" id="plan-button" type="button">
-        <span>Plan a getaway</span><span class="arrow-icon" aria-hidden="true">↗</span>
-      </button>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to evening reading mode" aria-pressed="false" title="Switch reading theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Evening</span>
+        </button>
+        <button class="header-cta" id="plan-button" type="button">
+          <span>Plan a getaway</span><span class="arrow-icon" aria-hidden="true">↗</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </header>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="#discover">Discover</a><a href="#your-trip">Your trip</a><a href="#notes">Field notes</a>
