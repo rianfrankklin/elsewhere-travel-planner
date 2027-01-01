@@ -157,7 +157,7 @@ function renderDestinations() {
     return `
       <article class="destination-card" style="animation-delay:${Math.min(index * 45, 225)}ms">
         <div class="card-image-wrap">
-          <div class="card-image" role="img" aria-label="${place.imageAlt}" style="background-image:url('${place.image}')"></div>
+          <img class="card-image" src="${place.image}" alt="${place.imageAlt}" loading="lazy" decoding="async" />
           <span class="card-number">E / ${String(destinations.indexOf(place) + 1).padStart(2, "0")}</span>
           <button class="save-button${isSaved ? " is-saved" : ""}" type="button" data-save="${place.id}"
             aria-label="${isSaved ? "Remove " + place.title + " from saved places" : "Save " + place.title}"
