@@ -332,4 +332,71 @@
 
   syncBudgetInputs();
   renderBudget();
+
+  /* ---------------- 4. Personal Field Notes Journal ---------------- */
+  const NOTES_KEY = "elsewhere:notes:v1";
+  const defaultNotes = [
+    {
+      id: "fn-seed-1",
+      title: "Morning light in Vernazza",
+      body: "Bought warm focaccia before the boats filled the harbour and climbed the north trail while the stone was still cool.",
+      date: "Sample note",
+    },
+  ];
+  let notes = safeRead(NOTES_KEY, defaultNotes);
+  if (!Array.isArray(notes)) notes = defaultNotes;
+
+  const journalForm = document.querySelector("#journal-form");
+  const journalListEl = document.querySelector("#journal-list");
+  const journalCountEl = document.querySelector("#journal-count");
+
+  function saveNotes() {
+    safeWrite(NOTES_KEY, notes);
+    renderNotes();
+  }
+
+  function renderNotes() {
+    if (!journalListEl) return;
+    if (journalCountEl) journalCountEl.textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
+    if (!notes.length) {
+      journalListEl.innerHTML = `<p class="itin-empty">No field notes yet — jot down a corner café, a sunset spot, or a passing thought.</p>`;
+      return;
+    }
+    journalListEl.innerHTML = notes.map((n) => `
+      <article class="journal-entry">
+        <div class="journal-entry-head">
+          <div>
+            <h4>${escapeHtml(n.title)}</h4>
+            <span class="journal-date">${escapeHtml(n.date || "")}</span>
+          </div>
+          <button type="button" class="mini-del" data-del-note="${escapeHtml(n.id)}" aria-label="Delete note">×</button>
+        </div>
+        <p>${escapeHtml(n.body)}</p>
+      </article>`).join("");
+  }
+
+  journalForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const titleInput = document.querySelector("#journal-title-input");
+    const bodyInput = document.querySelector("#journal-body-input");
+    const title = titleInput.value.trim().slice(0, 60);
+    const body = bodyInput.value.trim().slice(0, 400);
+    if (!title || !body) return;
+    const stamp = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    notes.unshift({ id: `fn-${Date.now()}`, title, body, date: stamp });
+    titleInput.value = "";
+    bodyInput.value = "";
+    saveNotes();
+    notify("Field note saved locally.");
+  });
+
+  journalListEl?.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-note]");
+    if (!del) return;
+    notes = notes.filter((n) => n.id !== del.dataset.delNote);
+    saveNotes();
+    notify("Field note removed.");
+  });
+
+  renderNotes();
 })();
