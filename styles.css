@@ -213,15 +213,14 @@ kbd { display: grid; place-items: center; width: 19px; height: 20px; border: 1px
   .icon-button:hover, .button-dark:hover { gap: initial; transform: none; }
 }
 @media print {
-  .site-header, .hero-art, .hero-index, .discovery-tools, .save-button, .card-open,
-  .trip-section, .notes-section, .site-footer, .toast, dialog { display: none !important; }
+  @page { margin: 16mm; }
+  .site-header, .hero, .discovery-section, .notes-section, .site-footer, .toast, dialog { display: none !important; }
   body, :root { background: white; color: black; }
-  .hero { display: block; min-height: auto; padding: 30px 0; }
-  .hero h1 { font-size: 48px; }
-  .hero-footnote { display: flex; margin-top: 20px; }
-  .discovery-section { padding: 20px 0; }
-  .destination-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .card-image-wrap { aspect-ratio: 1.5; print-color-adjust: exact; }
+  .trip-section { display: block !important; background: white; }
+  .trip-section::before, .trip-section::after, .trip-heading, .trip-actions, .trip-card-deco { display: none !important; }
+  .trip-inner { display: block; min-height: 0; padding: 0; }
+  .trip-card { min-height: auto; border: 1px solid var(--moss-dark); background: var(--moss-dark); color: white; box-shadow: none; print-color-adjust: exact; }
+  .trip-card-bottom { padding-bottom: 10px; }
 }
 
 @media (min-width: 1450px) { :root { --page: min(1320px, calc(100% - 130px)); } }

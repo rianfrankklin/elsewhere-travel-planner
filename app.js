@@ -298,6 +298,7 @@ document.querySelector("#plan-button").addEventListener("click", openTripEditor)
 document.querySelector("#trip-open-button").addEventListener("click", openTripEditor);
 document.querySelector("#edit-trip-button").addEventListener("click", openTripEditor);
 document.querySelector("#share-trip-button").addEventListener("click", copyTripSummary);
+document.querySelector("#print-trip-button").addEventListener("click", () => window.print());
 planDialog.querySelector(".dialog-close").addEventListener("click", () => planDialog.close());
 planDialog.addEventListener("click", (event) => {
   if (event.target === planDialog) planDialog.close();

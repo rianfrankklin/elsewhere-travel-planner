@@ -11,6 +11,7 @@ Elsewhere is a zero-dependency, responsive front-end project. Browse handpicked 
 - Save places and revisit them in the **Saved** filter.
 - Add route details and optional travel dates to a getaway plan.
 - Copy a compact version of the plan to share or keep in your notes.
+- Print a clean one-card itinerary from the trip summary.
 - Use the layout on a phone, tablet, or desktop; the core app works without a build tool.
 
 ## Run locally
