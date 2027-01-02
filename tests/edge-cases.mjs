@@ -84,4 +84,5 @@ export const cases = [
   {"kind":"destination","name":"Finds a destination by attraction","filters":{"query":"Fushimi Inari"},"contains":"kyoto"},
   {"kind":"destination","name":"Finds a destination without matching letter case","filters":{"query":"KYOTO"},"contains":"kyoto"},
   {"kind":"destination","name":"Filters destination results by country","filters":{"country":"Japan"},"country":"Japan"},
+  {"kind":"destination","name":"Filters destination results by experience","filters":{"category":"Coast"},"category":"Coast"},
 ];
