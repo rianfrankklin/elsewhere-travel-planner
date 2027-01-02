@@ -18,4 +18,5 @@ export const cases = [
   {"kind":"trip","name":"Trims a trip name before saving","input":{"name":"  Kyoto week  "},"ok":true,"normalizedName":"Kyoto week"},
   {"kind":"trip","name":"Rejects a blank trip name","input":{"name":""},"ok":false,"error":"name"},
   {"kind":"trip","name":"Rejects a one character trip name","input":{"name":"K"},"ok":false,"error":"name"},
+  {"kind":"trip","name":"Requires a trip start date","input":{"startDate":""},"ok":false,"error":"startDate"},
 ];
