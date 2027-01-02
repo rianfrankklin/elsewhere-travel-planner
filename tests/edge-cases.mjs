@@ -63,4 +63,5 @@ export const cases = [
   {"kind":"expense","name":"Keeps the transportation expense category","input":{"category":"Flights and transportation"},"ok":true,"category":"Flights and transportation"},
   {"kind":"expense","name":"Accepts a zero estimated expense","input":{"estimated":0},"ok":true},
   {"kind":"expense","name":"Accepts an estimate at the amount limit","input":{"estimated":100000000},"ok":true},
+  {"kind":"packing","name":"Accepts clothing as a packing category","input":{"category":"Clothing"},"ok":true},
 ];
