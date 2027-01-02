@@ -78,7 +78,10 @@ for (const scenario of cases) {
       if (scenario.country) assert.ok(places.length > 0 && places.every((place) => place.country === scenario.country));
       if (scenario.category) assert.ok(places.length > 0 && places.every((place) => place.category === scenario.category));
       if (scenario.budget) assert.ok(places.length > 0 && places.every((place) => place.budget === scenario.budget));
-      if (scenario.sort === "name") assert.deepEqual(ids, [...ids].sort((a, b) => a.localeCompare(b)));
+      if (scenario.sort === "name") {
+        const names = places.map((place) => place.name);
+        assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+      }
       if (scenario.sort === "popularity") assert.ok(places.every((place, index) => index === 0 || places[index - 1].popularity >= place.popularity));
       return;
     }
