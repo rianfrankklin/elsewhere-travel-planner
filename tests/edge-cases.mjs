@@ -54,4 +54,5 @@ export const cases = [
   {"kind":"expense","name":"Rejects a one character expense name","input":{"name":"x"},"ok":false,"error":"name"},
   {"kind":"expense","name":"Rejects a negative estimate","input":{"estimated":-1},"ok":false,"error":"estimated"},
   {"kind":"expense","name":"Rejects an estimate above the limit","input":{"estimated":100000001},"ok":false,"error":"estimated"},
+  {"kind":"expense","name":"Records zero as a valid actual expense","input":{"actual":0},"ok":true,"actual":0},
 ];
