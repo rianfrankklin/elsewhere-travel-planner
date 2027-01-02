@@ -62,10 +62,10 @@ No frontend framework, runtime package dependency, build step, API key, or backe
 
 ## Run locally
 
-Serve the folder over HTTP so the browser can load JavaScript modules:
+Run the included no-dependency preview server so the browser can load JavaScript modules:
 
 ```powershell
-python -m http.server 4173
+node preview-server.mjs
 ```
 
 Then open [http://localhost:4173](http://localhost:4173).
