@@ -1,43 +1,95 @@
-# Elsewhere
+# Elsewhere — Travel Planner
 
-**Find your kind of elsewhere.** A calm, editorial travel planner for people who like a little space between the stops.
+**Plan thoughtfully. Go somewhere.** Elsewhere is a polished travel-planning workspace for discovering destinations, organizing trips, and keeping the useful details close at hand.
+
+The app runs in the browser without an account or backend. Trips, expenses, favourites, packing lists, journal text, and preferences stay in this browser. It does not offer cloud sync or authentication.
 
 **Live demo:** [Open Elsewhere](https://rianfrankklin.github.io/elsewhere-travel-planner/)
 
-Elsewhere is a zero-dependency, responsive front-end project. Browse handpicked places, narrow the collection by mood, search by name, save favourites, and sketch out a small trip plan. Your saved places and trip stay in this browser with `localStorage`.
+## Features
 
-## What you can do
+- Explore 40+ destinations across the world with destination details, attractions, estimated daily budgets, and photography.
+- Search by place, country, category, or attraction. Filter by country, budget, and experience, then sort by popularity, name, or estimated daily cost.
+- Save and remove favourite destinations.
+- Create, edit, delete, and duplicate trips; select multiple destinations, dates, travellers, and an overall budget. Trip duration is calculated automatically.
+- Build day-by-day itineraries with activity categories, notes, locations, times, estimated costs, and reordering. Activity dates must fall within the trip dates.
+- Track estimated and actual expenses in six categories, see remaining budget and category totals, and get a warning near the planned limit.
+- View a personal dashboard with trip counts, saved places, estimated spending, recent journal entries, and quick actions.
+- Manage packing lists with built-in or custom categories, packed status, and completion progress.
+- Write dated journal entries, attach destinations, and add photos. Images are compressed and saved in browser IndexedDB separately from app text.
+- Set currency, distance, and theme preferences. Export and import a JSON backup or clear local app data.
+- Use the responsive interface on mobile, tablet, and desktop, with keyboard focus styles and reduced-motion support.
 
-- Explore a small destination collection with editorial notes and seasonal hints.
-- Filter by mood or use `/` to jump straight into search.
-- Save places and revisit them in the **Saved** filter.
-- Add route details and optional travel dates to a getaway plan.
-- Copy a compact version of the plan to share or keep in your notes.
-- Print a clean one-card itinerary from the trip summary.
-- Use the layout on a phone, tablet, or desktop; the core app works without a build tool.
+### Estimates and currency
+
+Destination budgets are illustrative daily USD planning estimates, not quotes or live prices. Currency conversion uses fixed example rates of 1 USD = 83.5 INR and 0.92 EUR. These are not live exchange rates. Enter costs in your chosen trip currency for the most useful comparison.
+
+## Technology stack
+
+- Semantic HTML
+- CSS custom properties, responsive layouts, and light/dark themes
+- Vanilla JavaScript ES modules
+- Browser `localStorage` for structured app data
+- IndexedDB for compressed journal images
+- Node.js built-in test runner (`node:test`)
+- GitHub Pages workflow for static hosting
+
+No frontend framework, runtime package dependency, build step, API key, or backend is required.
+
+## Project structure
+
+```text
+.
+├── app.js                  # UI rendering and interaction controller
+├── core.mjs                # Validation, calculations, filtering, and trip helpers
+├── data.mjs                # Curated destination records
+├── favicon.svg             # Site icon
+├── index.html              # Accessible app shell and forms
+├── photos.mjs              # Local IndexedDB photo storage and compression
+├── storage.mjs             # localStorage, migration, backup, and recovery
+├── styles.css              # Responsive visual design and themes
+├── tests/
+│   └── core.test.mjs       # Automated core and storage tests
+└── .github/workflows/
+    └── pages.yml           # GitHub Pages deployment workflow
+```
+
+## Installation
+
+1. Download or clone this repository.
+2. Install Node.js 22 or later if you want to run the automated tests. The app itself has no package installation step.
+3. Open a terminal in the project folder.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder with any static file server:
+Serve the folder over HTTP so the browser can load JavaScript modules:
 
 ```powershell
 python -m http.server 4173
 ```
 
-Then visit `http://localhost:4173`.
+Then open [http://localhost:4173](http://localhost:4173).
 
-## Project notes
+## Tests
 
-- Plain HTML, CSS, and JavaScript; no build step or account required.
-- Responsive layout with keyboard-friendly controls and reduced-motion support.
-- Destination photography is loaded from Unsplash; an internet connection is needed for photos.
-- Planning data is intentionally local and editable in `app.js`.
+Run the built-in test suite from the project folder:
 
-## Stack
+```powershell
+node --test
+```
 
-Semantic HTML, CSS custom properties, and modern browser JavaScript. No framework, third-party runtime library, API key, or backend is required.
+The tests cover destination data and filters, trip validation and duration, itinerary date boundaries, budget calculations, currency examples, packing and journal validation, trip duplication, dashboard statistics, storage migration and recovery, JSON backups, and duplicate removal.
 
-## Deploy
+## Screenshots
 
-The included GitHub Actions workflow publishes the static site to GitHub Pages when Pages is configured to use **GitHub Actions** in repository settings.
+Add current screenshots here after launching the app. Suggested captures: desktop overview, destination discovery, trip itinerary, and a mobile layout.
 
+## Privacy and browser storage
+
+This is a local-first static app. Browser storage may be cleared by the user, browser settings, or device limits. Export a JSON backup to keep a portable copy of trips and other text data. Journal photos are stored separately in that browser’s IndexedDB and are not included in JSON backups. Imported photo references may therefore be unavailable on another device. If browser storage is unavailable or full, Elsewhere displays an error rather than claiming the data was saved.
+
+Destination images load from Unsplash, so those images need an internet connection. Application data does not leave the browser.
+
+## GitHub Pages
+
+The included workflow runs the core tests and copies the static app files to GitHub Pages when a change reaches `main`, or when the workflow is started manually. Configure the repository’s Pages source to **GitHub Actions** to enable deployment.

@@ -20,12 +20,18 @@ jobs:
     steps:
       - name: Check out project
         uses: actions/checkout@v4
+      - name: Set up Node for project checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run core tests
+        run: node --test
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js favicon.svg _site/
+          cp index.html styles.css app.js data.mjs core.mjs storage.mjs photos.mjs favicon.svg _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
