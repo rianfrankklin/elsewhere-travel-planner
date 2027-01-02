@@ -65,4 +65,5 @@ export const cases = [
   {"kind":"expense","name":"Accepts an estimate at the amount limit","input":{"estimated":100000000},"ok":true},
   {"kind":"packing","name":"Accepts clothing as a packing category","input":{"category":"Clothing"},"ok":true},
   {"kind":"packing","name":"Accepts electronics as a packing category","input":{"category":"Electronics"},"ok":true},
+  {"kind":"packing","name":"Accepts documents as a packing category","input":{"category":"Documents"},"ok":true},
 ];
