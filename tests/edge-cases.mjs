@@ -52,4 +52,5 @@ export const cases = [
   {"kind":"expense","name":"Accepts a regular food expense","input":{"category":"Food"},"ok":true},
   {"kind":"expense","name":"Trims an expense name before saving","input":{"name":"  Rail pass  "},"ok":true,"normalizedName":"Rail pass"},
   {"kind":"expense","name":"Rejects a one character expense name","input":{"name":"x"},"ok":false,"error":"name"},
+  {"kind":"expense","name":"Rejects a negative estimate","input":{"estimated":-1},"ok":false,"error":"estimated"},
 ];
