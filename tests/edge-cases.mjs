@@ -62,4 +62,5 @@ export const cases = [
   {"kind":"expense","name":"Uses Other for an unsupported expense category","input":{"category":"Unlisted"},"ok":true,"category":"Other"},
   {"kind":"expense","name":"Keeps the transportation expense category","input":{"category":"Flights and transportation"},"ok":true,"category":"Flights and transportation"},
   {"kind":"expense","name":"Accepts a zero estimated expense","input":{"estimated":0},"ok":true},
+  {"kind":"expense","name":"Accepts an estimate at the amount limit","input":{"estimated":100000000},"ok":true},
 ];
