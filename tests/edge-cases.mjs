@@ -40,4 +40,5 @@ export const cases = [
   {"kind":"activity","name":"Rejects an activity before the trip","input":{"date":"2030-04-01"},"ok":false,"error":"date"},
   {"kind":"activity","name":"Rejects an activity after the trip","input":{"date":"2030-04-09"},"ok":false,"error":"date"},
   {"kind":"activity","name":"Rejects an impossible activity date","input":{"date":"2030-02-30"},"ok":false,"error":"date"},
+  {"kind":"activity","name":"Requires an activity date","input":{"date":""},"ok":false,"error":"date"},
 ];
