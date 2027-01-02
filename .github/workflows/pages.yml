@@ -29,9 +29,31 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare static site
+        env:
+          ASSET_VERSION: ${{ github.sha }}
         run: |
           mkdir -p _site
           cp index.html styles.css app.js data.mjs core.mjs storage.mjs photos.mjs favicon.svg _site/
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+
+          const version = process.env.ASSET_VERSION;
+          const htmlPath = "_site/index.html";
+          const html = fs.readFileSync(htmlPath, "utf8").replace(
+            /(src|href)="(app\.js|styles\.css)"/g,
+            `$1="$2?v=${version}"`,
+          );
+          fs.writeFileSync(htmlPath, html);
+
+          for (const name of fs.readdirSync("_site").filter((file) => /\.(?:mjs|js)$/.test(file))) {
+            const path = `_site/${name}`;
+            const source = fs.readFileSync(path, "utf8").replace(
+              /([\"'])\.\/([a-z0-9-]+\.mjs)\1/g,
+              (_, quote, moduleName) => `${quote}./${moduleName}?v=${version}${quote}`,
+            );
+            fs.writeFileSync(path, source);
+          }
+          NODE
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
