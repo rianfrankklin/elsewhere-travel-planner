@@ -30,4 +30,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects more than thirty travellers","input":{"travelers":31},"ok":false,"error":"travelers"},
   {"kind":"trip","name":"Rejects fractional traveller counts","input":{"travelers":1.5},"ok":false,"error":"travelers"},
   {"kind":"trip","name":"Rejects a negative trip budget","input":{"budget":-1},"ok":false,"error":"budget"},
+  {"kind":"trip","name":"Rejects a trip budget above the limit","input":{"budget":100000001},"ok":false,"error":"budget"},
 ];
