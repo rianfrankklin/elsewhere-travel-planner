@@ -50,4 +50,5 @@ export const cases = [
   {"kind":"activity","name":"Rejects a nonnumeric activity cost","input":{"cost":"not-money"},"ok":false,"error":"cost"},
   {"kind":"activity","name":"Uses Other for an unsupported activity category","input":{"category":"Unlisted"},"ok":true,"category":"Other"},
   {"kind":"expense","name":"Accepts a regular food expense","input":{"category":"Food"},"ok":true},
+  {"kind":"expense","name":"Trims an expense name before saving","input":{"name":"  Rail pass  "},"ok":true,"normalizedName":"Rail pass"},
 ];
