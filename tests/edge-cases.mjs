@@ -9,4 +9,5 @@ export const cases = [
   {"kind":"date","name":"Rejects day zero","input":"2030-04-00","expected":false},
   {"kind":"date","name":"Rejects day thirty two","input":"2030-04-32","expected":false},
   {"kind":"date","name":"Rejects an empty date","input":"","expected":false},
+  {"kind":"date","name":"Requires padded month and day","input":"2030-4-2","expected":false},
 ];
