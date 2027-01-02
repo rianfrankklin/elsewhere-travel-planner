@@ -88,4 +88,5 @@ export const cases = [
   {"kind":"destination","name":"Filters destination results by budget","filters":{"budget":"Budget"},"budget":"Budget"},
   {"kind":"destination","name":"Returns no result for an unmatched search","filters":{"query":"unfindable place phrase"},"empty":true},
   {"kind":"destination","name":"Sorts destination names alphabetically","filters":{"sort":"name"},"sort":"name"},
+  {"kind":"destination","name":"Sorts popular destinations from highest score","filters":{"sort":"popularity"},"sort":"popularity"},
 ];
