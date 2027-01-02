@@ -90,4 +90,5 @@ export const cases = [
   {"kind":"destination","name":"Sorts destination names alphabetically","filters":{"sort":"name"},"sort":"name"},
   {"kind":"destination","name":"Sorts popular destinations from highest score","filters":{"sort":"popularity"},"sort":"popularity"},
   {"kind":"normalize","name":"Deduplicates favourites and removes unknown places","input":{"settings":{},"favorites":["kyoto","kyoto","unknown"],"trips":[],"draft":{}},"path":"favorites","expected":["kyoto"]},
+  {"kind":"normalize","name":"Defaults an invalid theme to light","input":{"settings":{"theme":"system"},"favorites":[],"trips":[],"draft":{}},"path":"settings.theme","expected":"light"},
 ];
