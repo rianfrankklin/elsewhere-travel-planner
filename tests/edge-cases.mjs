@@ -69,4 +69,5 @@ export const cases = [
   {"kind":"packing","name":"Accepts toiletries as a packing category","input":{"category":"Toiletries"},"ok":true},
   {"kind":"packing","name":"Accepts essentials as a packing category","input":{"category":"Essentials"},"ok":true},
   {"kind":"packing","name":"Accepts a named custom packing category","input":{"category":"Custom","customCategory":"Beach kit"},"ok":true,"category":"Beach kit"},
+  {"kind":"packing","name":"Rejects a custom category shorter than two characters","input":{"category":"Custom","customCategory":"x"},"ok":false,"error":"customCategory"},
 ];
