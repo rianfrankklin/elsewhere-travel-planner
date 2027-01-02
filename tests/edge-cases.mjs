@@ -77,4 +77,5 @@ export const cases = [
   {"kind":"journal","name":"Requires journal writing","input":{"body":""},"ok":false,"error":"body"},
   {"kind":"journal","name":"Requires at least five journal characters","input":{"body":"four"},"ok":false,"error":"body"},
   {"kind":"journal","name":"Rejects an impossible journal date","input":{"date":"2030-02-30"},"ok":false,"error":"date"},
+  {"kind":"journal","name":"Requires a journal date","input":{"date":""},"ok":false,"error":"date"},
 ];
