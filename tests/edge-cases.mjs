@@ -66,4 +66,5 @@ export const cases = [
   {"kind":"packing","name":"Accepts clothing as a packing category","input":{"category":"Clothing"},"ok":true},
   {"kind":"packing","name":"Accepts electronics as a packing category","input":{"category":"Electronics"},"ok":true},
   {"kind":"packing","name":"Accepts documents as a packing category","input":{"category":"Documents"},"ok":true},
+  {"kind":"packing","name":"Accepts toiletries as a packing category","input":{"category":"Toiletries"},"ok":true},
 ];
