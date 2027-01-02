@@ -75,4 +75,5 @@ export const cases = [
   {"kind":"journal","name":"Accepts a complete journal entry","input":{},"ok":true},
   {"kind":"journal","name":"Rejects a one character journal title","input":{"title":"x"},"ok":false,"error":"title"},
   {"kind":"journal","name":"Requires journal writing","input":{"body":""},"ok":false,"error":"body"},
+  {"kind":"journal","name":"Requires at least five journal characters","input":{"body":"four"},"ok":false,"error":"body"},
 ];
