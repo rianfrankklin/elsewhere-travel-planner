@@ -45,4 +45,5 @@ export const cases = [
   {"kind":"activity","name":"Rejects an activity hour beyond 23","input":{"time":"24:00"},"ok":false,"error":"time"},
   {"kind":"activity","name":"Rejects an activity minute beyond 59","input":{"time":"09:60"},"ok":false,"error":"time"},
   {"kind":"activity","name":"Accepts a zero padded activity time","input":{"time":"09:05"},"ok":true},
+  {"kind":"activity","name":"Rejects a negative activity cost","input":{"cost":-0.01},"ok":false,"error":"cost"},
 ];
