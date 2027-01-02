@@ -8,13 +8,13 @@ The app runs in the browser without an account or backend. Trips, expenses, favo
 
 ## Features
 
-- Explore 40+ destinations across the world with destination details, attractions, estimated daily budgets, and photography.
+- Explore **41 curated destinations** across the world (counts stay synced automatically from `data.mjs`) with destination details, attractions, estimated daily budgets, and photography.
 - Search by place, country, category, or attraction. Filter by country, budget, and experience, then sort by popularity, name, or estimated daily cost.
 - Save and remove favourite destinations.
 - Create, edit, delete, and duplicate trips; select multiple destinations, dates, travellers, and an overall budget. Trip duration is calculated automatically.
 - Build day-by-day itineraries with activity categories, notes, locations, times, estimated costs, and reordering. Activity dates must fall within the trip dates.
 - Track estimated and actual expenses in six categories, see remaining budget and category totals, and get a warning near the planned limit.
-- View a personal dashboard with trip counts, saved places, estimated spending, recent journal entries, and quick actions.
+- View a personal Overview dashboard framed by a **colourful fullscape scenic backdrop** with a frosted-glass shell, interactive scenery switcher (*Cinque Terre*, *Kyoto*, *Copenhagen*, *Cape Town*), trip counts, saved places, estimated spending, recent journal entries, and quick actions.
 - Manage packing lists with built-in or custom categories, packed status, and completion progress.
 - Write dated journal entries, attach destinations, and add photos. Images are compressed and saved in browser IndexedDB separately from app text.
 - Set currency, distance, and theme preferences. Export and import a JSON backup or clear local app data.
