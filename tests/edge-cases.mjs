@@ -17,4 +17,5 @@ export const cases = [
   {"kind":"trip","name":"Accepts the shortest valid trip name","input":{"name":"AB","startDate":"2030-04-02","endDate":"2030-04-02"},"ok":true},
   {"kind":"trip","name":"Trims a trip name before saving","input":{"name":"  Kyoto week  "},"ok":true,"normalizedName":"Kyoto week"},
   {"kind":"trip","name":"Rejects a blank trip name","input":{"name":""},"ok":false,"error":"name"},
+  {"kind":"trip","name":"Rejects a one character trip name","input":{"name":"K"},"ok":false,"error":"name"},
 ];
