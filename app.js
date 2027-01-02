@@ -1,6 +1,6 @@
 import { DESTINATIONS, DESTINATION_CATEGORIES } from "./data.mjs";
 import {
-  ACTIVITY_CATEGORIES, BUDGET_LEVELS, CURRENCIES, EXPENSE_CATEGORIES, PACKING_CATEGORIES,
+  ACTIVITY_CATEGORIES, CURRENCIES, EXPENSE_CATEGORIES, PACKING_CATEGORIES,
   calculateBudgetSummary, calculateTripDuration, convertCurrency, createId, createTrip,
   duplicateTrip, filterAndSortDestinations, getDashboardStats, getTripStatus, packingProgress,
   validateActivityInput, validateExpenseInput, validateJournalEntry, validatePackingItem,
