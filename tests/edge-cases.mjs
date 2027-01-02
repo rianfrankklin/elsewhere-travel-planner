@@ -43,4 +43,5 @@ export const cases = [
   {"kind":"activity","name":"Requires an activity date","input":{"date":""},"ok":false,"error":"date"},
   {"kind":"activity","name":"Rejects a one character activity name","input":{"name":"x"},"ok":false,"error":"name"},
   {"kind":"activity","name":"Rejects an activity hour beyond 23","input":{"time":"24:00"},"ok":false,"error":"time"},
+  {"kind":"activity","name":"Rejects an activity minute beyond 59","input":{"time":"09:60"},"ok":false,"error":"time"},
 ];
