@@ -89,4 +89,5 @@ export const cases = [
   {"kind":"destination","name":"Returns no result for an unmatched search","filters":{"query":"unfindable place phrase"},"empty":true},
   {"kind":"destination","name":"Sorts destination names alphabetically","filters":{"sort":"name"},"sort":"name"},
   {"kind":"destination","name":"Sorts popular destinations from highest score","filters":{"sort":"popularity"},"sort":"popularity"},
+  {"kind":"normalize","name":"Deduplicates favourites and removes unknown places","input":{"settings":{},"favorites":["kyoto","kyoto","unknown"],"trips":[],"draft":{}},"path":"favorites","expected":["kyoto"]},
 ];
