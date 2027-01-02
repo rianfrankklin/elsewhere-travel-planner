@@ -12,4 +12,5 @@ export const cases = [
   {"kind":"date","name":"Requires padded month and day","input":"2030-4-2","expected":false},
   {"kind":"date","name":"Rejects a time appended to a date","input":"2030-04-02T12:00","expected":false},
   {"kind":"date","name":"Rejects slash formatted dates","input":"2030/04/02","expected":false},
+  {"kind":"date","name":"Accepts the last day of 2099","input":"2099-12-31","expected":true},
 ];
