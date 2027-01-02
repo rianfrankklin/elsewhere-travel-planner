@@ -19,4 +19,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects a blank trip name","input":{"name":""},"ok":false,"error":"name"},
   {"kind":"trip","name":"Rejects a one character trip name","input":{"name":"K"},"ok":false,"error":"name"},
   {"kind":"trip","name":"Requires a trip start date","input":{"startDate":""},"ok":false,"error":"startDate"},
+  {"kind":"trip","name":"Rejects an impossible trip start date","input":{"startDate":"2030-02-30"},"ok":false,"error":"startDate"},
 ];
