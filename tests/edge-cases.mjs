@@ -34,4 +34,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects unknown destination identifiers","input":{"destinationIds":["not-a-place"]},"ok":false,"error":"destinationIds"},
   {"kind":"trip","name":"Requires at least one destination","input":{"destinationIds":[]},"ok":false,"error":"destinationIds"},
   {"kind":"trip","name":"Removes duplicate destination selections","input":{"destinationIds":["kyoto","kyoto"]},"ok":true,"destinationCount":1},
+  {"kind":"trip","name":"Falls back to USD for unsupported trip currency","input":{"currency":"GBP"},"ok":true,"currency":"USD"},
 ];
