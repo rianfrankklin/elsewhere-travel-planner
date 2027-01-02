@@ -27,4 +27,5 @@ export const cases = [
   {"kind":"trip","name":"Accepts one traveller","input":{"travelers":1},"ok":true},
   {"kind":"trip","name":"Accepts thirty travellers","input":{"travelers":30},"ok":true},
   {"kind":"trip","name":"Rejects zero travellers","input":{"travelers":0},"ok":false,"error":"travelers"},
+  {"kind":"trip","name":"Rejects more than thirty travellers","input":{"travelers":31},"ok":false,"error":"travelers"},
 ];
