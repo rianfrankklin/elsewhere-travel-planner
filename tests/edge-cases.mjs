@@ -82,4 +82,5 @@ export const cases = [
   {"kind":"journal","name":"Truncates journal titles to ninety characters","input":{"title":"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"},"ok":true,"normalizedTitle":"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"},
   {"kind":"journal","name":"Trims a journal destination identifier","input":{"destinationId":"  kyoto  "},"ok":true,"normalizedDestination":"kyoto"},
   {"kind":"destination","name":"Finds a destination by attraction","filters":{"query":"Fushimi Inari"},"contains":"kyoto"},
+  {"kind":"destination","name":"Finds a destination without matching letter case","filters":{"query":"KYOTO"},"contains":"kyoto"},
 ];
