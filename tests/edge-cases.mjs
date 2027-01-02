@@ -71,4 +71,5 @@ export const cases = [
   {"kind":"packing","name":"Accepts a named custom packing category","input":{"category":"Custom","customCategory":"Beach kit"},"ok":true,"category":"Beach kit"},
   {"kind":"packing","name":"Rejects a custom category shorter than two characters","input":{"category":"Custom","customCategory":"x"},"ok":false,"error":"customCategory"},
   {"kind":"packing","name":"Rejects the reserved Custom category name","input":{"category":"Custom","customCategory":"Custom"},"ok":false,"error":"customCategory"},
+  {"kind":"packing","name":"Rejects a one character packing item","input":{"name":"x"},"ok":false,"error":"name"},
 ];
