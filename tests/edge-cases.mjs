@@ -22,4 +22,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects an impossible trip start date","input":{"startDate":"2030-02-30"},"ok":false,"error":"startDate"},
   {"kind":"trip","name":"Requires a trip end date","input":{"endDate":""},"ok":false,"error":"endDate"},
   {"kind":"trip","name":"Rejects an end date before the start","input":{"endDate":"2030-04-01"},"ok":false,"error":"endDate"},
+  {"kind":"trip","name":"Accepts a trip lasting exactly 365 days","input":{"startDate":"2030-01-01","endDate":"2030-12-31"},"ok":true},
 ];
