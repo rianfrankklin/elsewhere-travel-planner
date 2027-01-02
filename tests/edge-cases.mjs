@@ -61,4 +61,5 @@ export const cases = [
   {"kind":"expense","name":"Rejects an impossible expense date","input":{"date":"2030-02-30"},"ok":false,"error":"date"},
   {"kind":"expense","name":"Uses Other for an unsupported expense category","input":{"category":"Unlisted"},"ok":true,"category":"Other"},
   {"kind":"expense","name":"Keeps the transportation expense category","input":{"category":"Flights and transportation"},"ok":true,"category":"Flights and transportation"},
+  {"kind":"expense","name":"Accepts a zero estimated expense","input":{"estimated":0},"ok":true},
 ];
