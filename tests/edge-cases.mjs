@@ -7,4 +7,5 @@ export const cases = [
   {"kind":"date","name":"Rejects month zero","input":"2030-00-10","expected":false},
   {"kind":"date","name":"Rejects month thirteen","input":"2030-13-10","expected":false},
   {"kind":"date","name":"Rejects day zero","input":"2030-04-00","expected":false},
+  {"kind":"date","name":"Rejects day thirty two","input":"2030-04-32","expected":false},
 ];
