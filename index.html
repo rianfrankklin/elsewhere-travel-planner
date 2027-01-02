@@ -41,8 +41,19 @@
       <main class="main-content" id="app-main">
         <div class="mobile-view-nav" aria-label="Workspace sections"><label for="mobile-view-select" class="sr-only">Go to section</label><select id="mobile-view-select"><option value="dashboard">Overview</option><option value="explore">Explore</option><option value="trips">My trips</option><option value="itinerary">Itinerary</option><option value="budget">Budget</option><option value="packing">Packing list</option><option value="journal">Journal</option><option value="settings">Settings & data</option></select></div>
         <section class="view-panel is-visible" data-panel="dashboard" aria-labelledby="dashboard-heading">
-          <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> A thoughtful place to begin</p><h1 id="dashboard-heading">Make room for <em>somewhere.</em></h1><p class="view-subtitle">A little inspiration, a clear plan, and all the details in one calm place.</p></div><button class="primary-button" data-action="new-trip" type="button"><span>＋</span> Plan a new trip</button></div>
-          <form class="hero-search" id="hero-search-form"><span class="hero-search-mark" aria-hidden="true">⌕</span><label class="sr-only" for="hero-search">Search destinations or experiences</label><input id="hero-search" type="search" placeholder="Where are you dreaming of? Try Kyoto, coast, or food…" /><button type="submit">Explore <span aria-hidden="true">↗</span></button></form>
+          <div class="entry-hero">
+            <div class="welcome-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> A thoughtful place to begin · <span id="hero-place-count">41</span> places worldwide</p><h1 id="dashboard-heading">Make room for <em>somewhere.</em></h1><p class="view-subtitle">A little inspiration, a clear plan, and all the details in one calm place.</p></div><button class="primary-button hero-cta-btn" data-action="new-trip" type="button"><span>＋</span> Plan a new trip</button></div>
+            <form class="hero-search" id="hero-search-form"><span class="hero-search-mark" aria-hidden="true">⌕</span><label class="sr-only" for="hero-search">Search destinations or experiences</label><input id="hero-search" type="search" placeholder="Where are you dreaming of? Try Kyoto, coast, or food…" /><button type="submit">Explore <span aria-hidden="true">↗</span></button></form>
+            <div class="scenic-bar">
+              <span class="scenic-caption" id="scenic-caption">⌖ Vernazza, Cinque Terre · Italy</span>
+              <div class="scenic-pills" id="scenic-switcher" role="group" aria-label="Change background scenery">
+                <button type="button" class="scenic-pill is-active" data-scenic="vernazza">Cinque Terre</button>
+                <button type="button" class="scenic-pill" data-scenic="kyoto">Kyoto</button>
+                <button type="button" class="scenic-pill" data-scenic="copenhagen">Copenhagen</button>
+                <button type="button" class="scenic-pill" data-scenic="cape-town">Cape Town</button>
+              </div>
+            </div>
+          </div>
           <div class="stats-grid" id="dashboard-stats" aria-live="polite"></div>
           <div class="dashboard-grid">
             <section class="surface upcoming-surface"><div class="surface-heading"><div><p class="eyebrow-small">ON THE HORIZON</p><h2>Your next departures</h2></div><button class="text-button" data-view="trips" type="button">All trips <span>↗</span></button></div><div id="dashboard-upcoming" class="upcoming-list"></div></section>
