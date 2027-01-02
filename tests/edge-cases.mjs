@@ -5,4 +5,5 @@ export const cases = [
   {"kind":"date","name":"Rejects a leap day in 1900","input":"1900-02-29","expected":false},
   {"kind":"date","name":"Rejects a leap day in 2023","input":"2023-02-29","expected":false},
   {"kind":"date","name":"Rejects month zero","input":"2030-00-10","expected":false},
+  {"kind":"date","name":"Rejects month thirteen","input":"2030-13-10","expected":false},
 ];
