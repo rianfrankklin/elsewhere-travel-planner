@@ -13,4 +13,5 @@ export const cases = [
   {"kind":"date","name":"Rejects a time appended to a date","input":"2030-04-02T12:00","expected":false},
   {"kind":"date","name":"Rejects slash formatted dates","input":"2030/04/02","expected":false},
   {"kind":"date","name":"Accepts the last day of 2099","input":"2099-12-31","expected":true},
+  {"kind":"date","name":"Rejects a leap day in 2100","input":"2100-02-29","expected":false},
 ];
