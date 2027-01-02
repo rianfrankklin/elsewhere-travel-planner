@@ -76,6 +76,7 @@ function getSelectedTrip(selectId) {
 function switchView(name) {
   if (!document.querySelector(`[data-panel="${CSS.escape(name)}"]`)) return;
   activeView = name;
+  document.body.dataset.view = name;
   document.querySelectorAll("[data-panel]").forEach((panel) => {
     const active = panel.dataset.panel === name;
     panel.hidden = !active;
@@ -678,7 +679,74 @@ function toggleTheme() {
   persist("Appearance preference saved.");
 }
 
+function initScenicBackdrop() {
+  const backdrop = byId("entry-backdrop");
+  const caption = byId("scenic-caption");
+  const switcher = byId("scenic-switcher");
+  if (!backdrop || !switcher) return;
+
+  const scenes = {
+    vernazza: {
+      label: "⌖ Vernazza, Cinque Terre · Italy",
+      image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2200&q=85",
+      overlay: "linear-gradient(135deg, rgba(11, 93, 105, 0.36) 0%, rgba(21, 130, 128, 0.18) 38%, rgba(235, 126, 78, 0.24) 72%, rgba(244, 196, 107, 0.28) 100%)",
+      position: "center 42%",
+    },
+    kyoto: {
+      label: "⌖ Kyoto · Japan",
+      image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2200&q=85",
+      overlay: "linear-gradient(135deg, rgba(122, 42, 62, 0.32) 0%, rgba(210, 104, 72, 0.18) 45%, rgba(244, 192, 120, 0.2) 100%)",
+      position: "center 38%",
+    },
+    copenhagen: {
+      label: "⌖ Nyhavn, Copenhagen · Denmark",
+      image: "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=2200&q=85",
+      overlay: "linear-gradient(135deg, rgba(22, 92, 130, 0.3) 0%, rgba(228, 126, 86, 0.18) 55%, rgba(246, 204, 104, 0.22) 100%)",
+      position: "center 48%",
+    },
+    "cape-town": {
+      label: "⌖ Table Mountain, Cape Town · South Africa",
+      image: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=2200&q=85",
+      overlay: "linear-gradient(135deg, rgba(14, 104, 114, 0.34) 0%, rgba(44, 148, 124, 0.18) 50%, rgba(240, 168, 96, 0.24) 100%)",
+      position: "center 44%",
+    },
+  };
+
+  const applyScene = (key) => {
+    const safeKey = scenes[key] ? key : "vernazza";
+    const scene = scenes[safeKey];
+    backdrop.style.backgroundImage = `${scene.overlay}, url("${scene.image}")`;
+    backdrop.style.backgroundPosition = scene.position;
+    if (caption) caption.textContent = scene.label;
+    switcher.querySelectorAll(".scenic-pill").forEach((btn) => {
+      const active = btn.dataset.scenic === safeKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  };
+
+  let initial = "vernazza";
+  try {
+    const stored = globalThis.localStorage?.getItem("elsewhere:scenic:v1");
+    if (stored && scenes[stored]) initial = stored;
+  } catch {
+    // ignore storage errors
+  }
+  applyScene(initial);
+
+  switcher.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-scenic]");
+    if (!btn) return;
+    const key = btn.dataset.scenic;
+    if (!scenes[key]) return;
+    applyScene(key);
+    try { globalThis.localStorage?.setItem("elsewhere:scenic:v1", key); } catch { /* ignore */ }
+  });
+}
+
+document.body.dataset.view = activeView;
 populateStaticControls();
+initScenicBackdrop();
 bindEvents();
 renderAll();
 if (storageWarning) showToast(storageWarning, "warning");
