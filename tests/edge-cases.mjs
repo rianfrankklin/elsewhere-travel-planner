@@ -36,4 +36,5 @@ export const cases = [
   {"kind":"trip","name":"Removes duplicate destination selections","input":{"destinationIds":["kyoto","kyoto"]},"ok":true,"destinationCount":1},
   {"kind":"trip","name":"Falls back to USD for unsupported trip currency","input":{"currency":"GBP"},"ok":true,"currency":"USD"},
   {"kind":"activity","name":"Accepts an activity on the first trip day","input":{"date":"2030-04-02"},"ok":true},
+  {"kind":"activity","name":"Accepts an activity on the final trip day","input":{"date":"2030-04-08"},"ok":true},
 ];
