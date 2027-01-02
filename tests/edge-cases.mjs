@@ -73,4 +73,5 @@ export const cases = [
   {"kind":"packing","name":"Rejects the reserved Custom category name","input":{"category":"Custom","customCategory":"Custom"},"ok":false,"error":"customCategory"},
   {"kind":"packing","name":"Rejects a one character packing item","input":{"name":"x"},"ok":false,"error":"name"},
   {"kind":"journal","name":"Accepts a complete journal entry","input":{},"ok":true},
+  {"kind":"journal","name":"Rejects a one character journal title","input":{"title":"x"},"ok":false,"error":"title"},
 ];
