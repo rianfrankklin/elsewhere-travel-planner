@@ -26,4 +26,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects a trip lasting 366 days","input":{"startDate":"2030-01-01","endDate":"2031-01-01"},"ok":false,"error":"endDate"},
   {"kind":"trip","name":"Accepts one traveller","input":{"travelers":1},"ok":true},
   {"kind":"trip","name":"Accepts thirty travellers","input":{"travelers":30},"ok":true},
+  {"kind":"trip","name":"Rejects zero travellers","input":{"travelers":0},"ok":false,"error":"travelers"},
 ];
