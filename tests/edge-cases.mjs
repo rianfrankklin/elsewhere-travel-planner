@@ -60,4 +60,5 @@ export const cases = [
   {"kind":"expense","name":"Keeps a blank actual expense unset","input":{"actual":""},"ok":true,"actual":null},
   {"kind":"expense","name":"Rejects an impossible expense date","input":{"date":"2030-02-30"},"ok":false,"error":"date"},
   {"kind":"expense","name":"Uses Other for an unsupported expense category","input":{"category":"Unlisted"},"ok":true,"category":"Other"},
+  {"kind":"expense","name":"Keeps the transportation expense category","input":{"category":"Flights and transportation"},"ok":true,"category":"Flights and transportation"},
 ];
