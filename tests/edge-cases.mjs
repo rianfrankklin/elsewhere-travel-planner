@@ -48,4 +48,5 @@ export const cases = [
   {"kind":"activity","name":"Rejects a negative activity cost","input":{"cost":-0.01},"ok":false,"error":"cost"},
   {"kind":"activity","name":"Rejects an activity cost above the limit","input":{"cost":100000001},"ok":false,"error":"cost"},
   {"kind":"activity","name":"Rejects a nonnumeric activity cost","input":{"cost":"not-money"},"ok":false,"error":"cost"},
+  {"kind":"activity","name":"Uses Other for an unsupported activity category","input":{"category":"Unlisted"},"ok":true,"category":"Other"},
 ];
