@@ -545,9 +545,11 @@ function bindEvents() {
     }
     const destinationButton = event.target.closest("[data-destination]");
     if (destinationButton) { const place = destinationMap.get(destinationButton.dataset.destination); if (place) openDestination(place); return; }
-    if (event.target.closest("[data-close-dialog]")) event.target.closest("dialog")?.close();
   });
 
+  document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+    button.addEventListener("click", () => button.closest("dialog")?.close());
+  });
   document.querySelectorAll("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); }));
   byId("mobile-view-select").addEventListener("change", (event) => switchView(event.target.value));
   byId("profile-chip").addEventListener("click", () => switchView("settings"));
