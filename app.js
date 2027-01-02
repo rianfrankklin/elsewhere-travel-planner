@@ -97,6 +97,11 @@ function selectOptions(select, values, firstLabel, selected = "") {
 }
 
 function populateStaticControls() {
+  const totalPlaces = String(DESTINATIONS.length);
+  const navCount = byId("nav-explore-count");
+  const quickCount = byId("quick-explore-count");
+  if (navCount) navCount.textContent = totalPlaces;
+  if (quickCount) quickCount.textContent = totalPlaces;
   const countries = [...new Set(DESTINATIONS.map((place) => place.country))].sort((a, b) => a.localeCompare(b));
   selectOptions(byId("country-filter"), countries, "Everywhere");
   selectOptions(byId("category-filter"), DESTINATION_CATEGORIES, "All experiences");
