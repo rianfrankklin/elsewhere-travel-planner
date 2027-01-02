@@ -33,4 +33,5 @@ export const cases = [
   {"kind":"trip","name":"Rejects a trip budget above the limit","input":{"budget":100000001},"ok":false,"error":"budget"},
   {"kind":"trip","name":"Rejects unknown destination identifiers","input":{"destinationIds":["not-a-place"]},"ok":false,"error":"destinationIds"},
   {"kind":"trip","name":"Requires at least one destination","input":{"destinationIds":[]},"ok":false,"error":"destinationIds"},
+  {"kind":"trip","name":"Removes duplicate destination selections","input":{"destinationIds":["kyoto","kyoto"]},"ok":true,"destinationCount":1},
 ];
