@@ -16,4 +16,5 @@ export const cases = [
   {"kind":"date","name":"Rejects a leap day in 2100","input":"2100-02-29","expected":false},
   {"kind":"trip","name":"Accepts the shortest valid trip name","input":{"name":"AB","startDate":"2030-04-02","endDate":"2030-04-02"},"ok":true},
   {"kind":"trip","name":"Trims a trip name before saving","input":{"name":"  Kyoto week  "},"ok":true,"normalizedName":"Kyoto week"},
+  {"kind":"trip","name":"Rejects a blank trip name","input":{"name":""},"ok":false,"error":"name"},
 ];
