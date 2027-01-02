@@ -2,4 +2,5 @@ export const cases = [
   {"kind":"date","name":"Accepts a regular ISO date","input":"2030-04-02","expected":true},
   {"kind":"date","name":"Accepts a leap day in 2024","input":"2024-02-29","expected":true},
   {"kind":"date","name":"Accepts a leap day in 2000","input":"2000-02-29","expected":true},
+  {"kind":"date","name":"Rejects a leap day in 1900","input":"1900-02-29","expected":false},
 ];
