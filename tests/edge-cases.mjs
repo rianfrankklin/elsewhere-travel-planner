@@ -58,4 +58,5 @@ export const cases = [
   {"kind":"expense","name":"Rejects a negative actual expense","input":{"actual":-1},"ok":false,"error":"actual"},
   {"kind":"expense","name":"Rejects an actual expense above the limit","input":{"actual":100000001},"ok":false,"error":"actual"},
   {"kind":"expense","name":"Keeps a blank actual expense unset","input":{"actual":""},"ok":true,"actual":null},
+  {"kind":"expense","name":"Rejects an impossible expense date","input":{"date":"2030-02-30"},"ok":false,"error":"date"},
 ];
